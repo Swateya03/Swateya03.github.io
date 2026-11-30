@@ -1,24 +1,11 @@
-# Welcome to Swateya03's Portfolio
+# Swateya Gupta — portfolio
 
-This is my professional portfolio showcasing my work, research, publications, and education.
+Source of **https://swateya03.github.io**: AI alignment research (reward hacking, RLHF and reward modeling) and ML/AI engineering.
 
-## 📌 Quick Links
-- 🏢 **Current Position** - See what I'm working on now
-- 🎓 **Education** - My academic background
-- 💼 **Projects** - Featured projects and work
-- 📚 **Publications** - Research and published work
-- 📧 **Contact** - Get in touch with me
+- `index.html`: the whole site (single page, no build step, no framework)
+- `assets/`: project teaser GIFs, intro videos and poster frames, copied from
+  [reward-hacking-observatory](https://github.com/Swateya03/reward-hacking-observatory),
+  [Agent_Rubric](https://github.com/Swateya03/Agent_Rubric) and
+  [fraudshield](https://github.com/Swateya03/fraudshield)
 
-## 🚀 About This Site
-This portfolio is built with GitHub Pages and showcases my journey as a researcher and developer. It highlights my current projects, publications, and professional experience.
-
-## 📝 Content
-- `index.html` - Main portfolio page
-- `_config.yml` - Jekyll configuration
-- `README.md` - This file
-
----
-
-**Visit:** https://Swateya03.github.io
-
-**Last Updated:** 2026
+To update the "Now" strip, edit the `now-strip` block near the top of `<main>` in `index.html`.

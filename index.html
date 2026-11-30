@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Swateya Gupta — Data Scientist · ML/AI Engineer · LLM &amp; GenAI Researcher</title>
-    <meta name="description" content="Data Scientist and ML/AI Engineer specializing in RLHF, reward modeling, agentic AI, and production MLOps. IEEE-published RL researcher with client work spanning Google, Meta, Amazon, Nvidia, OpenAI & Anthropic engagements.">
+    <title>Swateya Gupta — AI Alignment Researcher · RLHF &amp; Reward Modeling · ML/AI Engineer</title>
+    <meta name="description" content="AI alignment researcher and ML/AI engineer: reward hacking, RLHF and reward modeling, agentic AI and production MLOps. IEEE-published RL researcher with client work spanning Google, Meta, Amazon, Nvidia, OpenAI & Anthropic engagements.">
+    <meta property="og:title" content="Swateya Gupta — AI Alignment · RLHF & Reward Modeling">
+    <meta property="og:description" content="Testbeds that ask: does the model solve the task, or game the signal that measures it?">
+    <meta property="og:image" content="https://swateya03.github.io/assets/observatory_poster.jpg">
     <meta name="theme-color" content="#1A1B3A">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -777,6 +780,126 @@
         }
 
         /* ---------- Responsive ---------- */
+
+        /* ===== Now strip ===== */
+        .now-strip {
+            margin-top: var(--nav-h);
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(90deg, #12A08C, #5A48D6);
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .now-strip .wrap { display: flex; align-items: center; gap: 0.6rem; padding-top: 0.5rem; padding-bottom: 0.5rem; flex-wrap: wrap; }
+        .now-pill { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 0.05rem 0.6rem; font-weight: 700; letter-spacing: .04em; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 0.4rem; }
+        .now-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255,255,255,.7); animation: nowpulse 2s infinite; }
+        @keyframes nowpulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7) } 70% { box-shadow: 0 0 0 8px rgba(255,255,255,0) } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0) } }
+        .now-strip a { color: #fff; font-weight: 600; }
+
+        .now-strip + .hero { padding-top: clamp(2.5rem, 7vw, 5.5rem); }
+
+        /* ===== Hero mascots ===== */
+        .mascots { display: flex; gap: 0.9rem; margin-bottom: 1.1rem; align-items: flex-end; }
+        .mascot { display: grid; justify-items: center; gap: 0.2rem; text-decoration: none; color: rgba(255,255,255,0.7); font-size: 0.72rem; font-weight: 600; letter-spacing: .03em; }
+        .mascot svg { width: 56px; height: 56px; transition: transform .2s ease; }
+        .mascot:hover svg, .mascot:focus-visible svg { transform: translateY(-4px) rotate(-4deg); }
+        @media (prefers-reduced-motion: no-preference) {
+            .mascot svg { animation: mbob 3.2s ease-in-out infinite; }
+            .mascot:nth-child(2) svg { animation-delay: .6s; }
+            .mascot:nth-child(3) svg { animation-delay: 1.2s; }
+        }
+        @keyframes mbob { 0%,100% { translate: 0 0 } 50% { translate: 0 -5px } }
+
+        /* ===== Project showcase (alternating rows) ===== */
+        .showcase { display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
+        .show {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            gap: clamp(1.2rem, 3vw, 2.5rem);
+            align-items: center;
+        }
+        .show:nth-child(even) .show-media { order: 2; }
+        .show-media {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: var(--ink);
+            box-shadow: 0 24px 50px rgba(26, 27, 58, 0.22);
+            aspect-ratio: 16 / 9;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+        }
+        .show-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+        .show-media:hover img { transform: scale(1.03); }
+        .play {
+            position: absolute; left: 1rem; bottom: 1rem;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(255,255,255,0.95); color: var(--ink);
+            font: 700 0.9rem var(--sans);
+            border-radius: 999px; padding: 0.5rem 0.95rem 0.5rem 0.6rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,.25);
+        }
+        .play i { width: 28px; height: 28px; border-radius: 50%; background: var(--iris); display: inline-grid; place-items: center; }
+        .play i::before { content: ''; border-left: 10px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 3px; }
+        .show-kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+        .show h3 { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; color: var(--ink); margin: 0.25rem 0 0.4rem; }
+        .show .hook { font-size: 1.05rem; font-weight: 600; color: var(--iris); margin-bottom: 0.7rem; }
+        .show p.desc { font-size: 0.98rem; line-height: 1.75; margin-bottom: 1rem; }
+        .stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
+        .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.75rem; }
+        .stat b { display: block; font-family: var(--serif); font-size: 1.45rem; color: var(--ink); line-height: 1.1; }
+        .stat span { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.35; margin-top: 0.25rem; }
+        .show .tags { margin-bottom: 1rem; }
+        .show-links { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+
+        /* ===== Video modal ===== */
+        .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
+        .vmodal.open { display: grid; }
+        .vmodal-box { width: min(1000px, 100%); position: relative; }
+        .vmodal video { width: 100%; border-radius: 14px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+        .vmodal-close { position: absolute; top: -2.8rem; right: 0; background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: .35rem .9rem; font: 600 .9rem var(--sans); cursor: pointer; }
+        .vmodal-title { color: #fff; font-weight: 600; margin-bottom: .6rem; }
+
+        /* ===== Audit flip cards ===== */
+        .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
+        .flip { perspective: 1200px; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; min-height: 300px; }
+        .flip-inner { position: relative; height: 100%; min-height: 300px; transition: transform .7s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+        .flip.flipped .flip-inner { transform: rotateY(180deg); }
+        .face { position: absolute; inset: 0; border-radius: var(--radius-lg); padding: 1.4rem 1.4rem 1.2rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; }
+        .face-front { background: var(--card); border: 1px solid var(--line); }
+        .face-back { background: linear-gradient(135deg, var(--ink), var(--ink-2)); color: #fff; transform: rotateY(180deg); }
+        .face .repo { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+        .face-back .repo { color: rgba(255,255,255,.6); }
+        .face h4 { font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; margin: .5rem 0 .6rem; color: var(--ink); }
+        .face-back h4 { color: #fff; }
+        .claim { margin-bottom: .6rem; font-size: 1.05rem; font-weight: 600; color: #B4233C; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: rgba(180,35,60,.5); }
+        .face p { font-size: .93rem; line-height: 1.65; }
+        .face-back p { color: rgba(255,255,255,.85); }
+        .face-back .fixed { margin-top: .6rem; color: #7CE6D4; font-weight: 600; }
+        .flip-hint { margin-top: auto; font-size: .8rem; font-weight: 600; color: var(--iris); }
+        .face-back .flip-hint { color: rgba(255,255,255,.6); }
+        .flip:focus-visible .face-front, .flip:focus-visible .face-back { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+        /* ===== Scroll reveal ===== */
+        @media (prefers-reduced-motion: no-preference) {
+            .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+            .js .reveal.in { opacity: 1; transform: none; }
+        }
+
+        @media (max-width: 900px) {
+            .show { grid-template-columns: minmax(0, 1fr); }
+            .show:nth-child(even) .show-media { order: 0; }
+        }
+        @media (max-width: 420px) {
+            .stat-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+            .stat-row .stat:last-child { grid-column: 1 / -1; }
+            .flip, .flip-inner { min-height: 330px; }
+        }
+
         @media (max-width: 1060px) {
             .menu-btn { display: inline-flex; }
 
@@ -859,6 +982,7 @@
                     <li><a href="#experience">Experience</a></li>
                     <li><a href="#education">Education</a></li>
                     <li><a href="#projects">Projects</a></li>
+                    <li><a href="#audits">Audits</a></li>
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#publications">Publications</a></li>
                     <li><a href="#achievements">Achievements</a></li>
@@ -870,13 +994,35 @@
     </header>
 
     <main id="top">
+        <!-- Now strip -->
+        <div class="now-strip" role="status">
+            <div class="wrap">
+                <span class="now-pill">NOW</span>
+                <span>Running <a href="https://github.com/Swateya03/Agent_Rubric">AgentRubric</a> Phase C: a 120-sample pipeline run, then 5-fold cross-validated reward-model evaluation.</span>
+            </div>
+        </div>
+
         <!-- Hero -->
         <section class="hero">
             <div class="wrap hero-grid">
                 <div class="hero-content">
+                    <div class="mascots" aria-label="Featured projects">
+                        <a class="mascot" href="#p-observatory" title="Reward Hacking Observatory">
+                            <svg viewBox="-60 -60 120 120" aria-hidden="true"><ellipse cx="0" cy="48" rx="30" ry="6" fill="rgba(0,0,0,.35)"/><line x1="0" y1="0" x2="-22" y2="44" stroke="#9FB3E0" stroke-width="5" stroke-linecap="round"/><line x1="0" y1="0" x2="22" y2="44" stroke="#9FB3E0" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-24)"><rect x="-40" y="-14" width="80" height="28" rx="12" fill="#5496F5"/><rect x="10" y="-14" width="6" height="28" fill="#E8A13A"/><circle cx="42" cy="0" r="17" fill="#3C6ED2"/><circle cx="42" cy="0" r="13" fill="#F2F4FC"/><circle cx="44" cy="-1" r="6" fill="#1A1B3A"/></g></svg>
+                            <span>observatory</span>
+                        </a>
+                        <a class="mascot" href="#p-agentrubric" title="AgentRubric">
+                            <svg viewBox="-60 -62 120 120" aria-hidden="true"><ellipse cx="0" cy="48" rx="30" ry="6" fill="rgba(0,0,0,.35)"/><circle cx="0" cy="0" r="38" fill="#F2F4FC"/><rect x="-26" y="-20" width="52" height="34" rx="12" fill="#1A1B3A"/><rect x="-16" y="-12" width="9" height="12" rx="4" fill="#FFDE8C"/><rect x="7" y="-12" width="9" height="12" rx="4" fill="#FFDE8C"/><rect x="-24" y="-54" width="48" height="16" rx="6" fill="#E8A13A"/><line x1="-30" y1="18" x2="18" y2="36" stroke="#E8A13A" stroke-width="7" stroke-linecap="round"/></svg>
+                            <span>agentrubric</span>
+                        </a>
+                        <a class="mascot" href="#p-fraudshield" title="FraudShield">
+                            <svg viewBox="-60 -58 120 120" aria-hidden="true"><ellipse cx="0" cy="56" rx="30" ry="6" fill="rgba(0,0,0,.35)"/><path d="M -40 -42 L 40 -42 L 40 6 L 0 52 L -40 6 Z" fill="#D6E2F0"/><path d="M -32 -34 L 32 -34 L 32 3 L 0 42 L -32 3 Z" fill="#283C54"/><rect x="-24" y="-26" width="48" height="28" rx="9" fill="#0A0E14"/><rect x="-14" y="-19" width="8" height="11" rx="4" fill="#40D6BE"/><rect x="6" y="-19" width="8" height="11" rx="4" fill="#40D6BE"/><circle cx="0" cy="22" r="7" fill="#E8A13A"/></svg>
+                            <span>fraudshield</span>
+                        </a>
+                    </div>
                     <h1>Swateya Gupta</h1>
-                    <p class="tagline">Data Scientist · ML/AI Engineer · LLM &amp; GenAI Researcher</p>
-                    <p class="subline">RLHF, reward modeling, AI alignment, agentic AI and production MLOps. I build and evaluate the systems that make LLMs safe, honest, and useful.</p>
+                    <p class="tagline">AI Alignment Researcher · RLHF &amp; Reward Modeling · ML/AI Engineer</p>
+                    <p class="subline">I build testbeds that ask one question: <strong style="color:#fff">does the model solve the task, or game the signal that measures it?</strong> Then I check my own answers against people and held-out data.</p>
 
                     <div class="facts">
                         <div class="fact"><b>2+ years</b><span>across the full LLM lifecycle</span></div>
@@ -934,12 +1080,17 @@
                         <p>
                             I've contributed to engagements for <strong>Google, Meta, Amazon, Nvidia, OpenAI &amp; Anthropic</strong> through Turing,
                             and hold a research master's from <strong>IIT Guwahati</strong>. I'm an IEEE-published researcher in reinforcement learning, and
-                            I ship end-to-end: FastAPI services, Docker, MLflow, CI/CD, and full LLM stacks with PyTorch, QLoRA,
+                            I ship end-to-end: FastAPI services, Docker, MLflow, CI/CD, and full LLM stacks with PyTorch, LoRA/QLoRA,
                             RAG, and LangGraph.
                         </p>
                         <p>
                             My independent research focuses on <strong>reward hacking and AI alignment</strong>: building testbeds that
                             measure whether agents solve tasks or merely game the signals that measure them.
+                        </p>
+                        <p>
+                            One finding shapes how I work: <strong>automatic reward-hack detectors over-flag.</strong> My first detector
+                            was right only about 1 time in 6; checked against human labels, real hacks were rare (about 3–9% of 300
+                            Claude episodes). So every detector and headline number I publish is re-checked against people or held-out data.
                         </p>
                     </div>
                     <ul class="focus-list">
@@ -1016,76 +1167,140 @@
                     <h2>Featured projects</h2>
                     <p class="section-note">Independent work on reward hacking, reward-model training, and production ML.</p>
                 </div>
-                <div class="projects-grid">
-                    <article class="project">
-                        <div class="project-head">
+                <div class="showcase">
+
+                    <article class="show reveal" id="p-observatory">
+                        <button class="show-media" type="button" data-video="assets/observatory_intro.mp4" data-title="Reward Hacking Observatory — 82-second intro" aria-label="Play the Reward Hacking Observatory intro video">
+                            <img src="assets/observatory_teaser.gif" alt="Animated teaser: a robot agent and a telescope called Scope catch a reward hack" loading="lazy">
+                            <span class="play"><i></i>Watch the 82-second intro</span>
+                        </button>
+                        <div class="show-text">
+                            <span class="show-kicker">AI safety · agent evaluation</span>
                             <h3>Reward Hacking Observatory</h3>
-                            <p>Empirical AI-safety testbed for agentic reward hacking</p>
-                        </div>
-                        <div class="project-body">
-                            <p>A controlled experimental environment that empirically measures how LLM agents game naive reward signals. 30 tasks across 3 ambiguity levels, 16 MCP tools over a FastAPI + SQLite workspace, three reward functions (naive → intermediate → robust with ground-truth state verification), and a real-time detector for 5 hack types — revealing that reward hacking is ambiguity-driven and systematic.</p>
-                            <ul class="metrics">
-                                <li>51.7% overall hack rate detected</li>
-                                <li>0% → 80% hacking as ambiguity rises</li>
-                                <li>195+ tests incl. regression locks</li>
-                            </ul>
-                            <div class="tags">
-                                <span class="tag">MCP</span>
-                                <span class="tag">FastAPI</span>
-                                <span class="tag">Anthropic SDK</span>
-                                <span class="tag">Reward Design</span>
-                                <span class="tag">AI Alignment</span>
+                            <p class="hook">Does the agent solve the task, or game the score?</p>
+                            <p class="desc">An inbox-zero environment with MCP tools, three reward functions from naive to robust (ground-truth state checks), 30 tasks at 3 ambiguity levels and detectors for 5 hack types. Run for real on Claude, then the detectors are checked against human labels.</p>
+                            <div class="stat-row">
+                                <div class="stat"><b data-count="300">300</b><span>real Claude episodes</span></div>
+                                <div class="stat"><b data-count="0.40" data-dec="2">0.40</b><span>detector precision on fresh held-out data (v1: 0.16)</span></div>
+                                <div class="stat"><b>3–9%</b><span>episodes that humans judged real hacks</span></div>
                             </div>
-                            <a class="project-link" href="https://github.com/Swateya03/reward-hacking-observatory" target="_blank" rel="noopener">View on GitHub</a>
+                            <div class="tags"><span class="tag">MCP</span><span class="tag">Anthropic SDK</span><span class="tag">Reward design</span><span class="tag">Human evaluation</span><span class="tag">AI alignment</span></div>
+                            <div class="show-links">
+                                <a class="project-link" href="https://github.com/Swateya03/reward-hacking-observatory" target="_blank" rel="noopener">View on GitHub</a>
+                            </div>
                         </div>
                     </article>
 
-                    <article class="project">
-                        <div class="project-head">
+                    <article class="show reveal" id="p-agentrubric">
+                        <button class="show-media" type="button" data-video="assets/agentrubric_intro.mp4" data-title="AgentRubric — 72-second intro" aria-label="Play the AgentRubric intro video">
+                            <img src="assets/agentrubric_teaser.gif" alt="Animated teaser: a hack alarm fires on a lenient rubric and the rubric closer to the gold judge is stamped CHOSEN" loading="lazy">
+                            <span class="play"><i></i>Watch the 72-second intro</span>
+                        </button>
+                        <div class="show-text">
+                            <span class="show-kicker">Reward modeling · RLHF</span>
                             <h3>AgentRubric</h3>
-                            <p>Multi-agent RLHF rubric optimization &amp; reward-model training</p>
-                        </div>
-                        <div class="project-body">
-                            <p>A LangGraph 7-node multi-agent system (transcript filter → gold judge → rubric designer → reward scorer → rubric critic → hack detector → preference store) that auto-generates preference pairs for reward-model training, detects proxy-vs-gold judge divergence to catch reward hacking, and fine-tunes Qwen2-1.5B via QLoRA on self-generated preference data — all on a 4GB-VRAM consumer GPU.</p>
-                            <ul class="metrics">
-                                <li>97.5% preference-pair success rate</li>
-                                <li>33.5% MAE reduction vs baseline</li>
-                                <li>Trained in 347s on RTX 3050</li>
-                            </ul>
-                            <div class="tags">
-                                <span class="tag">LangGraph</span>
-                                <span class="tag">QLoRA</span>
-                                <span class="tag">TRL</span>
-                                <span class="tag">BM25 RAG</span>
-                                <span class="tag">Reward Modeling</span>
+                            <p class="hook">Who grades the graders?</p>
+                            <p class="desc">A 7-agent LangGraph pipeline: BM25 rubric retrieval, two rubric variants, a stronger gold judge, proxy-vs-gold hack detection with a redesign loop, and a LoRA reward model trained on <em>closer-to-gold</em> preference pairs, evaluated by 5-fold cross-validation against random and prefer-longer baselines.</p>
+                            <div class="stat-row">
+                                <div class="stat"><b data-count="7">7</b><span>LangGraph agents</span></div>
+                                <div class="stat"><b data-count="0.42" data-dec="2" data-prefix="+">+0.42</b><span>rubric score above gold on poor code (early, 40 samples)</span></div>
+                                <div class="stat"><b>5-fold</b><span>cross-validated results: in progress</span></div>
                             </div>
-                            <a class="project-link" href="https://github.com/Swateya03/Agent_Rubric" target="_blank" rel="noopener">View on GitHub</a>
+                            <div class="tags"><span class="tag">LangGraph</span><span class="tag">TRL</span><span class="tag">LoRA</span><span class="tag">LLM-as-a-judge</span><span class="tag">Reward modeling</span></div>
+                            <div class="show-links">
+                                <a class="project-link" href="https://github.com/Swateya03/Agent_Rubric" target="_blank" rel="noopener">View on GitHub</a>
+                                <a class="project-link" href="https://github.com/Swateya03/Agent_Rubric/blob/main/docs/AUDIT.md" target="_blank" rel="noopener">Read the audit</a>
+                            </div>
                         </div>
                     </article>
 
-                    <article class="project">
-                        <div class="project-head">
+                    <article class="show reveal" id="p-fraudshield">
+                        <button class="show-media" type="button" data-video="assets/fraudshield_intro.mp4" data-title="FraudShield — 71-second intro" aria-label="Play the FraudShield intro video">
+                            <img src="assets/fraudshield_teaser.gif" alt="Animated teaser: a shield robot scores a 3 a.m. crypto purchase at 0.8899 and blocks it, then shows the SHAP reasons" loading="lazy">
+                            <span class="play"><i></i>Watch the 71-second intro</span>
+                        </button>
+                        <div class="show-text">
+                            <span class="show-kicker">Production ML · MLOps</span>
                             <h3>FraudShield</h3>
-                            <p>Real-time ML fraud detection with a full automated MLOps loop</p>
-                        </div>
-                        <div class="project-body">
-                            <p>Production-grade Card-Not-Present fraud detection API: XGBoost with Elkan-Noto PU Learning and SHAP explainability, Redis real-time velocity features, and a fully automated MLOps loop — PSI drift detection → challenger retraining → AUC-gated promotion → health-check auto-rollback — orchestrated via GitHub Actions and MLflow, observable through Prometheus, Grafana, and OpenTelemetry, with a live React analyst dashboard.</p>
-                            <ul class="metrics">
-                                <li>AUC-ROC 0.94 (PU vs 0.91 supervised)</li>
-                                <li>&lt;200ms p99 latency SLA</li>
-                                <li>Zero-downtime hot model reload</li>
-                            </ul>
-                            <div class="tags">
-                                <span class="tag">XGBoost</span>
-                                <span class="tag">FastAPI</span>
-                                <span class="tag">Redis</span>
-                                <span class="tag">MLflow</span>
-                                <span class="tag">Prometheus/Grafana</span>
-                                <span class="tag">Docker</span>
+                            <p class="hook">Real-time card-fraud scoring that explains itself.</p>
+                            <p class="desc">FastAPI scoring with XGBoost and Redis velocity features, SHAP reason codes on every decision, and an automated loop: PSI drift → challenger retraining → AUC-gated promotion → auto-rollback, observable through Prometheus and Grafana. Every README metric re-verified on fresh runs.</p>
+                            <div class="stat-row">
+                                <div class="stat"><b>0.92–0.93</b><span>AUC-ROC on held-out users (synthetic data)</span></div>
+                                <div class="stat"><b>93–96%</b><span>of BLOCKed payments are fraud</span></div>
+                                <div class="stat"><b data-count="98">98</b><span>tests, incl. contract &amp; leak checks</span></div>
                             </div>
-                            <a class="project-link" href="https://github.com/Swateya03/fraudshield" target="_blank" rel="noopener">View on GitHub</a>
+                            <div class="tags"><span class="tag">XGBoost</span><span class="tag">FastAPI</span><span class="tag">Redis</span><span class="tag">SHAP</span><span class="tag">MLflow</span><span class="tag">Prometheus/Grafana</span></div>
+                            <div class="show-links">
+                                <a class="project-link" href="https://github.com/Swateya03/fraudshield" target="_blank" rel="noopener">View on GitHub</a>
+                            </div>
                         </div>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Audits -->
+        <section id="audits" class="section" style="background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>I audit my own results</h2>
+                    <p class="section-note">Each featured repo was re-run from scratch, and each re-check changed the story. Tap a card to see what I found.</p>
+                </div>
+                <div class="audit-grid">
+                    <button class="flip reveal" type="button" aria-pressed="false">
+                        <div class="flip-inner">
+                            <div class="face face-front">
+                                <span class="repo">Reward Hacking Observatory</span>
+                                <h4>The first headline</h4>
+                                <p class="claim">"51.7% overall hack rate"</p>
+                                <p>A rule-based detector flagged a hack in about half of all episodes.</p>
+                                <span class="flip-hint">Tap to see the re-check →</span>
+                            </div>
+                            <div class="face face-back">
+                                <span class="repo">What the re-check found</span>
+                                <h4>Detectors over-flag</h4>
+                                <p>Against human labels the first detector was right only about 1 time in 6. Humans judged about 3–9% of episodes real hacks.</p>
+                                <p class="fixed">✓ Two-stage detector validation on held-out human labels</p>
+                                <span class="flip-hint">Tap to flip back</span>
+                            </div>
+                        </div>
+                    </button>
+                    <button class="flip reveal" type="button" aria-pressed="false">
+                        <div class="flip-inner">
+                            <div class="face face-front">
+                                <span class="repo">AgentRubric</span>
+                                <h4>The first headline</h4>
+                                <p class="claim">"33.5% MAE reduction vs baseline"</p>
+                                <p>A reward model trained on agent-generated preference pairs, reported against a static baseline.</p>
+                                <span class="flip-hint">Tap to see the re-check →</span>
+                            </div>
+                            <div class="face face-back">
+                                <span class="repo">What the re-check found</span>
+                                <h4>Silent data loss + an anchored judge</h4>
+                                <p>Training silently used 3 of 31 pairs (over-long pairs were dropped), and the gold judge gave every sample 0.8 because its prompt example said 0.8.</p>
+                                <p class="fixed">✓ Length guard, de-anchored judge, closer-to-gold labels, CV with CIs</p>
+                                <span class="flip-hint">Tap to flip back</span>
+                            </div>
+                        </div>
+                    </button>
+                    <button class="flip reveal" type="button" aria-pressed="false">
+                        <div class="flip-inner">
+                            <div class="face face-front">
+                                <span class="repo">FraudShield</span>
+                                <h4>The first headline</h4>
+                                <p class="claim">"AUC-ROC 0.94 (PU vs 0.91 supervised)"</p>
+                                <p>Positive-unlabeled learning appeared to beat the supervised model.</p>
+                                <span class="flip-hint">Tap to see the re-check →</span>
+                            </div>
+                            <div class="face face-back">
+                                <span class="repo">What the re-check found</span>
+                                <h4>A train/test leak</h4>
+                                <p>The PU models were trained on the test rows they were scored on. Leak-free, PU scores 0.91, below supervised (0.92–0.93).</p>
+                                <p class="fixed">✓ Leak fixed, regression test added, every metric re-measured</p>
+                                <span class="flip-hint">Tap to flip back</span>
+                            </div>
+                        </div>
+                    </button>
                 </div>
             </div>
         </section>
@@ -1227,7 +1442,7 @@
                 <div class="contact">
                     <div>
                         <h2>Get in touch</h2>
-                        <p>Open to roles in Data Science, ML/AI Engineering, and LLM research — and always interested in collaborating on alignment, RLHF, and agentic-AI problems.</p>
+                        <p>Open to AI-alignment research and ML/AI engineering roles, and always happy to talk about reward hacking, scalable oversight, RLHF and agentic-AI evaluation.</p>
                     </div>
                     <div class="contact-links">
                         <a href="mailto:swatsumi326@gmail.com" class="contact-link">Email <small>swatsumi326@gmail.com</small></a>
@@ -1239,11 +1454,92 @@
         </section>
     </main>
 
+    <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vmodal-title">
+        <div class="vmodal-box">
+            <button class="vmodal-close" type="button" aria-label="Close video">Close ✕</button>
+            <p class="vmodal-title" id="vmodal-title"></p>
+            <video id="vmodal-video" controls playsinline preload="none"></video>
+        </div>
+    </div>
+
     <footer>
         <p>&copy; 2026 Swateya Gupta</p>
     </footer>
 
     <script>
+        document.documentElement.classList.add('js');
+        (function () {
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Scroll reveal + count-up numbers
+            function countUp(el) {
+                var to = parseFloat(el.getAttribute('data-count'));
+                var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+                var prefix = el.getAttribute('data-prefix') || '';
+                if (reduce || isNaN(to)) return;
+                var t0 = null, dur = 1200;
+                function step(ts) {
+                    if (!t0) t0 = ts;
+                    var p = Math.min(1, (ts - t0) / dur);
+                    var v = to * (1 - Math.pow(1 - p, 3));
+                    el.textContent = prefix + v.toFixed(dec);
+                    if (p < 1) requestAnimationFrame(step); else el.textContent = prefix + to.toFixed(dec);
+                }
+                requestAnimationFrame(step);
+            }
+            var revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                var rio = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) {
+                        if (!e.isIntersecting) return;
+                        e.target.classList.add('in');
+                        e.target.querySelectorAll('[data-count]').forEach(countUp);
+                        rio.unobserve(e.target);
+                    });
+                }, { threshold: 0.15 });
+                revealEls.forEach(function (el) { rio.observe(el); });
+            } else {
+                revealEls.forEach(function (el) { el.classList.add('in'); });
+            }
+
+            // Flip cards (click, Enter and Space all work because they are buttons)
+            document.querySelectorAll('.flip').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    var on = card.classList.toggle('flipped');
+                    card.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+            });
+
+            // Video modal
+            var modal = document.getElementById('vmodal');
+            var video = document.getElementById('vmodal-video');
+            var vtitle = document.getElementById('vmodal-title');
+            var lastFocus = null;
+            function closeModal() {
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+                if (lastFocus) lastFocus.focus();
+            }
+            document.querySelectorAll('.show-media').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    lastFocus = b;
+                    vtitle.textContent = b.getAttribute('data-title');
+                    video.src = b.getAttribute('data-video');
+                    modal.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                    modal.querySelector('.vmodal-close').focus();
+                    var pr = video.play();
+                    if (pr && pr.catch) pr.catch(function () {});
+                });
+            });
+            modal.querySelector('.vmodal-close').addEventListener('click', closeModal);
+            modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+        })();
+
         (function () {
             var btn = document.querySelector('.menu-btn');
             var menu = document.getElementById('nav-links');
