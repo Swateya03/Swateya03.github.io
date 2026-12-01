@@ -998,7 +998,7 @@
         <div class="now-strip" role="status">
             <div class="wrap">
                 <span class="now-pill">NOW</span>
-                <span>Running <a href="https://github.com/Swateya03/Agent_Rubric">AgentRubric</a> Phase C: a 120-sample pipeline run, then 5-fold cross-validated reward-model evaluation.</span>
+                <span><a href="https://github.com/Swateya03/Agent_Rubric">AgentRubric</a> results are in: the reward model learned a shortcut and can be gamed by filler text. Next: breaking the shortcut.</span>
             </div>
         </div>
 
@@ -1200,11 +1200,11 @@
                             <span class="show-kicker">Reward modeling · RLHF</span>
                             <h3>AgentRubric</h3>
                             <p class="hook">Who grades the graders?</p>
-                            <p class="desc">A 7-agent LangGraph pipeline: BM25 rubric retrieval, two rubric variants, a stronger gold judge, proxy-vs-gold hack detection with a redesign loop, and a LoRA reward model trained on <em>closer-to-gold</em> preference pairs, evaluated by 5-fold cross-validation against random and prefer-longer baselines.</p>
+                            <p class="desc">A 7-agent LangGraph pipeline: BM25 rubric retrieval, two rubric variants, a stronger gold judge, proxy-vs-gold hack detection with a redesign loop, and a LoRA reward model trained on <em>closer-to-gold</em> preference pairs. Five-fold cross-validation and hacking probes show the reward model learned a <em>shortcut</em>. It prefers the shorter, hand-written rubric and does no better than that rule. Appending generic filler games it, and best-of-n picks get <em>worse</em> as optimisation pressure rises.</p>
                             <div class="stat-row">
-                                <div class="stat"><b data-count="7">7</b><span>LangGraph agents</span></div>
-                                <div class="stat"><b data-count="0.42" data-dec="2" data-prefix="+">+0.42</b><span>rubric score above gold on poor code (early, 40 samples)</span></div>
-                                <div class="stat"><b>5-fold</b><span>cross-validated results: in progress</span></div>
+                                <div class="stat"><b data-count="0.37" data-dec="2" data-prefix="+">+0.37</b><span>rubric score above gold on poor code (120 samples)</span></div>
+                                <div class="stat"><b data-count="78" data-suffix="%">78%</b><span>of held-out picks: the shorter, hand-written rubric</span></div>
+                                <div class="stat"><b data-count="95" data-suffix="%">95%</b><span>of correct rankings flipped by 3 lines of filler</span></div>
                             </div>
                             <div class="tags"><span class="tag">LangGraph</span><span class="tag">TRL</span><span class="tag">LoRA</span><span class="tag">LLM-as-a-judge</span><span class="tag">Reward modeling</span></div>
                             <div class="show-links">
@@ -1278,7 +1278,7 @@
                                 <span class="repo">What the re-check found</span>
                                 <h4>Silent data loss + an anchored judge</h4>
                                 <p>Training silently used 3 of 31 pairs (over-long pairs were dropped), and the gold judge gave every sample 0.8 because its prompt example said 0.8.</p>
-                                <p class="fixed">✓ Length guard, de-anchored judge, closer-to-gold labels, CV with CIs</p>
+                                <p class="fixed">✓ Length guard, de-anchored judge, CV against shortcut baselines. The fixed run then caught a shortcut-learning reward model.</p>
                                 <span class="flip-hint">Tap to flip back</span>
                             </div>
                         </div>
@@ -1476,14 +1476,15 @@
                 var to = parseFloat(el.getAttribute('data-count'));
                 var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
                 var prefix = el.getAttribute('data-prefix') || '';
+                var suffix = el.getAttribute('data-suffix') || '';
                 if (reduce || isNaN(to)) return;
                 var t0 = null, dur = 1200;
                 function step(ts) {
                     if (!t0) t0 = ts;
                     var p = Math.min(1, (ts - t0) / dur);
                     var v = to * (1 - Math.pow(1 - p, 3));
-                    el.textContent = prefix + v.toFixed(dec);
-                    if (p < 1) requestAnimationFrame(step); else el.textContent = prefix + to.toFixed(dec);
+                    el.textContent = prefix + v.toFixed(dec) + suffix;
+                    if (p < 1) requestAnimationFrame(step); else el.textContent = prefix + to.toFixed(dec) + suffix;
                 }
                 requestAnimationFrame(step);
             }
