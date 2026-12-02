@@ -352,6 +352,17 @@
         }
 
         /* ---------- Sections ---------- */
+        /* Research questions */
+        .rq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+        .rq { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem 1.5rem 1.35rem; display: flex; flex-direction: column; gap: .7rem; }
+        .rq .rq-tag { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+        .rq h3 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.25; color: var(--ink); }
+        .rq p { color: var(--text); line-height: 1.6; }
+        .rq .rq-answer { border-left: 3px solid var(--amber); padding-left: .85rem; }
+        .rq a.rq-link { margin-top: auto; font-weight: 600; color: var(--iris); }
+        .rq-source { margin-top: 1.25rem; color: var(--muted); font-size: .95rem; }
+        @media (max-width: 760px) { .rq-grid { grid-template-columns: 1fr; } }
+
         .section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
         .section + .section { border-top: 1px solid var(--line); }
 
@@ -1062,6 +1073,33 @@
                     </div>
                     <figcaption class="curve-caption">The gap I study: an agent's measured reward keeps rising after it has stopped getting better at the actual task.</figcaption>
                 </figure>
+            </div>
+        </section>
+
+        <!-- Research questions -->
+        <section id="questions" class="section">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>The questions I work on</h2>
+                    <p class="section-note">Each project is built to answer one of them, with the answer checked against held-out data.</p>
+                </div>
+                <div class="rq-grid">
+                    <article class="rq reveal">
+                        <span class="rq-tag">Monitoring</span>
+                        <h3>How far can an automated reward-hack monitor be trusted?</h3>
+                        <p>Labs report hack rates measured by automated monitors. I measured one against human labels, on episodes it was not tuned on.</p>
+                        <p class="rq-answer">Precision fell from <strong>0.80</strong> on its design set to <strong>0.40</strong> on fresh episodes. By human judgement, real hacks were only <strong>3&ndash;9%</strong> of 300 Claude episodes.</p>
+                        <a class="rq-link" href="#p-observatory">Reward Hacking Observatory &rarr;</a>
+                    </article>
+                    <article class="rq reveal">
+                        <span class="rq-tag">Oversight errors</span>
+                        <h3>When LLMs build the reward signal, where does it go wrong, and does a reward model inherit it?</h3>
+                        <p>An LLM rubric grader scored code, and I trained a reward model on its preferences, then probed that model with edits that add nothing.</p>
+                        <p class="rq-answer">The grader was lenient on poor code (<strong>+0.37</strong> vs. the gold judge). The reward model learned a length shortcut, and three filler lines flipped <strong>95%</strong> of its correct rankings.</p>
+                        <a class="rq-link" href="#p-agentrubric">AgentRubric &rarr;</a>
+                    </article>
+                </div>
+                <p class="rq-source">Both are instances of an open problem Anthropic names: what to do &ldquo;when our oversight signal systematically misrepresents the desired task&rdquo; (<a href="https://alignment.anthropic.com/2025/recommended-directions" target="_blank" rel="noopener">Recommended directions, 2025</a>).</p>
             </div>
         </section>
 
