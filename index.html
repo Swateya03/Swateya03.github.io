@@ -1081,25 +1081,25 @@
             <div class="wrap">
                 <div class="section-head">
                     <h2>The questions I work on</h2>
-                    <p class="section-note">Each project is built to answer one of them, with the answer checked against held-out data.</p>
+                    <p class="section-note">Each starts from an open question in Anthropic's recent alignment research, and each answer is checked against held-out data.</p>
                 </div>
                 <div class="rq-grid">
                     <article class="rq reveal">
                         <span class="rq-tag">Monitoring</span>
                         <h3>How far can an automated reward-hack monitor be trusted?</h3>
-                        <p>Labs report hack rates measured by automated monitors. I measured one against human labels, on episodes it was not tuned on.</p>
+                        <p>Anthropic warns that penalising a monitor's verdicts is risky because monitors make errors (<a href="https://alignment.anthropic.com/2026/graft/" target="_blank" rel="noopener">GRAFT, Oct 2026</a>). I measured how large those errors are, against human labels on episodes the monitor was not tuned on.</p>
                         <p class="rq-answer">Precision fell from <strong>0.80</strong> on its design set to <strong>0.40</strong> on fresh episodes. By human judgement, real hacks were only <strong>3&ndash;9%</strong> of 300 Claude episodes.</p>
                         <a class="rq-link" href="#p-observatory">Reward Hacking Observatory &rarr;</a>
                     </article>
                     <article class="rq reveal">
                         <span class="rq-tag">Oversight errors</span>
                         <h3>When LLMs build the reward signal, where does it go wrong, and does a reward model inherit it?</h3>
-                        <p>An LLM rubric grader scored code, and I trained a reward model on its preferences, then probed that model with edits that add nothing.</p>
+                        <p>Anthropic found that RL on hackable environments produces a model that tries to satisfy the grader (<a href="https://alignment.anthropic.com/2026/reward-seeker/" target="_blank" rel="noopener">Sep 2026</a>). I tested how easily a learned grader can be satisfied: an LLM rubric grader scored code, I trained a reward model on its preferences, then probed it with edits that add nothing.</p>
                         <p class="rq-answer">The grader was lenient on poor code (<strong>+0.37</strong> vs. the gold judge). The reward model learned a length shortcut, and three filler lines flipped <strong>95%</strong> of its correct rankings.</p>
                         <a class="rq-link" href="#p-agentrubric">AgentRubric &rarr;</a>
                     </article>
                 </div>
-                <p class="rq-source">Both are instances of an open problem Anthropic names: what to do &ldquo;when our oversight signal systematically misrepresents the desired task&rdquo; (<a href="https://alignment.anthropic.com/2025/recommended-directions" target="_blank" rel="noopener">Recommended directions, 2025</a>).</p>
+                <p class="rq-source">Both fall under an open problem Anthropic named in 2025: what to do &ldquo;when our oversight signal systematically misrepresents the desired task&rdquo; (<a href="https://alignment.anthropic.com/2025/recommended-directions" target="_blank" rel="noopener">Recommended directions, 2025</a>).</p>
             </div>
         </section>
 
