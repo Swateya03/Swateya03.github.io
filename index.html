@@ -8,7 +8,7 @@
     <meta property="og:title" content="Swateya Gupta — AI Safety · Reward Hacking & Scalable Oversight">
     <meta property="og:description" content="When optimisation outpaces oversight: testbeds for reward hacking, reward models and hack monitors.">
     <meta property="og:image" content="https://swateya03.github.io/assets/observatory_poster.jpg">
-    <meta name="theme-color" content="#1A1B3A">
+    <meta name="theme-color" content="#0A1020">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,8 +21,8 @@
             --line: #E3E3EE;
             --text: #2B2D48;
             --muted: #5E6180;
-            --iris: #5A48D6;
-            --iris-soft: #EEEBFC;
+            --iris: #0E8C7A;
+            --iris-soft: #E2F3F0;
             --teal: #12A08C;
             --amber: #E8A13A;
             --nav-h: 64px;
@@ -73,7 +73,7 @@
             inset: 0 0 auto 0;
             height: var(--nav-h);
             z-index: 1000;
-            background: rgba(26, 27, 58, 0.86);
+            background: rgba(10, 16, 32, 0.88);
             backdrop-filter: saturate(140%) blur(12px);
             -webkit-backdrop-filter: saturate(140%) blur(12px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -164,9 +164,8 @@
         .hero {
             position: relative;
             background:
-                radial-gradient(900px 500px at 85% 10%, rgba(90, 72, 214, 0.45), transparent 60%),
-                radial-gradient(700px 420px at 0% 100%, rgba(18, 160, 140, 0.18), transparent 60%),
-                var(--ink);
+                radial-gradient(900px 500px at 82% 30%, rgba(45, 212, 191, 0.13), transparent 60%),
+                linear-gradient(135deg, #060A18 0%, #0C1430 55%, #191243 100%);
             color: #fff;
             padding: calc(var(--nav-h) + clamp(2.5rem, 7vw, 5.5rem)) 0 clamp(3rem, 7vw, 5.5rem);
             overflow: hidden;
@@ -184,6 +183,26 @@
             mask-image: linear-gradient(180deg, #000 30%, transparent 95%);
             -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 95%);
             pointer-events: none;
+        }
+
+        /* faint stars, as on the GitHub banners */
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(1.2px 1.2px at 40px 60px, rgba(255,255,255,.55), transparent),
+                radial-gradient(1px 1px at 190px 140px, rgba(255,255,255,.45), transparent),
+                radial-gradient(1.4px 1.4px at 310px 40px, rgba(255,255,255,.5), transparent),
+                radial-gradient(1px 1px at 120px 260px, rgba(255,255,255,.4), transparent),
+                radial-gradient(1.2px 1.2px at 260px 300px, rgba(255,255,255,.45), transparent);
+            background-size: 360px 340px;
+            opacity: .55;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .hero::after { animation: twinkle 7s ease-in-out infinite alternate; }
+            @keyframes twinkle { from { opacity: .25; } to { opacity: .65; } }
         }
 
         .hero-grid {
@@ -229,7 +248,7 @@
         }
 
         .fact {
-            background: rgba(26, 27, 58, 0.72);
+            background: rgba(10, 16, 32, 0.6);
             padding: 0.9rem 1rem;
             min-width: 0;
         }
@@ -546,7 +565,7 @@
         .project:hover {
             transform: translateY(-4px);
             border-color: #CFCBF3;
-            box-shadow: 0 18px 40px rgba(90, 72, 214, 0.14);
+            box-shadow: 0 18px 40px rgba(14, 140, 122, 0.12);
         }
 
         .project-head {
@@ -563,7 +582,7 @@
             inset: auto -20% -60% auto;
             width: 220px; height: 220px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(90,72,214,0.55), transparent 65%);
+            background: radial-gradient(circle, rgba(45,212,191,0.30), transparent 65%);
         }
 
         .project-head > * { position: relative; z-index: 1; }
@@ -749,8 +768,8 @@
         /* Contact */
         .contact {
             background:
-                radial-gradient(600px 300px at 100% 0%, rgba(90, 72, 214, 0.45), transparent 60%),
-                var(--ink);
+                radial-gradient(600px 300px at 100% 0%, rgba(45, 212, 191, 0.14), transparent 60%),
+                linear-gradient(135deg, #060A18 0%, #0C1430 55%, #191243 100%);
             color: #fff;
             border-radius: 24px;
             padding: clamp(2rem, 6vw, 3.5rem);
@@ -798,15 +817,16 @@
             margin-top: var(--nav-h);
             position: relative;
             z-index: 2;
-            background: linear-gradient(90deg, #12A08C, #5A48D6);
-            color: #fff;
+            background: #0A1020;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.78);
             font-size: 0.9rem;
             font-weight: 500;
         }
         .now-strip .wrap { display: flex; align-items: center; gap: 0.6rem; padding-top: 0.5rem; padding-bottom: 0.5rem; flex-wrap: wrap; }
-        .now-pill { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 0.05rem 0.6rem; font-weight: 700; letter-spacing: .04em; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 0.4rem; }
-        .now-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255,255,255,.7); animation: nowpulse 2s infinite; }
-        @keyframes nowpulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7) } 70% { box-shadow: 0 0 0 8px rgba(255,255,255,0) } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0) } }
+        .now-pill { background: rgba(45,212,191,0.10); border: 1px solid rgba(45,212,191,0.45); color: #2DD4BF; border-radius: 999px; padding: 0.05rem 0.6rem; font-weight: 700; letter-spacing: .04em; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 0.4rem; }
+        .now-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #2DD4BF; box-shadow: 0 0 0 0 rgba(45,212,191,.7); animation: nowpulse 2s infinite; }
+        @keyframes nowpulse { 0% { box-shadow: 0 0 0 0 rgba(45,212,191,.7) } 70% { box-shadow: 0 0 0 8px rgba(45,212,191,0) } 100% { box-shadow: 0 0 0 0 rgba(45,212,191,0) } }
         .now-strip a { color: #fff; font-weight: 600; }
 
         .now-strip + .hero { padding-top: clamp(2.5rem, 7vw, 5.5rem); }
