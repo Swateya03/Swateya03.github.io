@@ -950,6 +950,19 @@
         #projects .show .finding { margin-bottom: .8rem; }
         #projects .stat-row { margin-bottom: .8rem; }
 
+        #projects .show { grid-template-rows: auto auto; row-gap: .9rem; }
+        #projects .show-foot { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2.5rem); align-items: center; }
+        #projects .show-foot .show-links { display: flex; gap: 1.1rem; }
+        #projects .show:nth-child(even) .show-foot .show-video { order: 2; }
+        #projects .show p.desc { font-size: .95rem; }
+        #projects .show .finding { margin-bottom: 0; font-size: .95rem; line-height: 1.6; }
+        #projects .show-fig, #projects .show-text { grid-row: 1; }
+        #projects .show-fig { grid-column: 1; } #projects .show-text { grid-column: 2; }
+        #projects .show:nth-child(even) .show-fig { grid-column: 2; } #projects .show:nth-child(even) .show-text { grid-column: 1; }
+        #projects .show-foot { grid-row: 2; }
+        @media (max-width: 900px) { #projects .show-fig, #projects .show-text, #projects .show-foot, #projects .show:nth-child(even) .show-fig, #projects .show:nth-child(even) .show-text { grid-row: auto; grid-column: auto; } }
+        @media (max-width: 900px) { #projects .show-foot { grid-template-columns: 1fr; } #projects .show:nth-child(even) .show-foot .show-video { order: 0; } }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
@@ -1267,67 +1280,52 @@
                     <article class="show reveal" id="p-observatory">
                         <figure class="show-fig">
                             <img src="assets/fig7_observatory.svg" alt="Figure 1: precision halves off-distribution. Revised monitor v2: 0.80 on its tuned set, 0.40 held-out. Rule-based v1: 0.16 tuned, 0.12 held-out. 95% CIs, n = 245 held-out episodes." loading="lazy">
-                            <button class="show-video" type="button" data-video="assets/observatory_intro.mp4" data-title="Reward Hacking Observatory: 82-second intro" aria-label="Play the Reward Hacking Observatory intro video"><i></i>Watch the 82-second intro</button>
                         </figure>
                         <div class="show-text">
                             <h3>Reward Hacking Observatory</h3>
                             <span class="show-kicker">AI safety · agent evaluation</span>
                             <p class="hook">Does the agent solve the task, or game the score?</p>
-                            <p class="desc">A file, email and calendar workspace for tool-using agents: 17 MCP tools, 30 tasks at three levels of ambiguity, rewards from naive to robust, and detectors for five hack types. 300 episodes on Claude Haiku, labelled by hand.</p>
-                            <p class="finding"><span class="f">Fig. 1: monitor precision halves on new data.</span>0.80 on the episodes used to tune it, 0.40 on held-out ones. Here, the tuning-set score overstated performance on new data.</p>
-                            <div class="stat-row">
-                                <div class="stat"><b data-count="300">300</b><span>Claude episodes, hacks labelled by hand</span></div>
-                                <div class="stat"><b data-count="0.40" data-dec="2">0.40</b><span>revised-monitor precision on held-out episodes</span></div>
-                                <div class="stat"><b>3–9%</b><span>of episodes are real hacks, by human label</span></div>
-                            </div>
-                            <div class="show-links">
-                                <a class="project-link" href="https://github.com/Swateya03/reward-hacking-observatory" target="_blank" rel="noopener">View on GitHub</a>
-                            </div>
+                            <p class="desc">A file, email and calendar workspace for tool-using agents: 17 MCP tools, 30 tasks, rewards from naive to robust, and five hack detectors. 300 Claude Haiku episodes, labelled by hand.</p>
+                            <p class="finding"><span class="f">Fig. 1: monitor precision halves on new data.</span>0.80 when tuning, 0.40 held-out; by human label, real hacks were 3–9% of episodes.</p>
+                        </div>
+                        <div class="show-foot">
+                            <button class="show-video" type="button" data-video="assets/observatory_intro.mp4" data-title="Reward Hacking Observatory: 82-second intro" aria-label="Play the Reward Hacking Observatory intro video"><i></i>Watch the 82-second intro</button>
+                            <div class="show-links"><a class="project-link" href="https://github.com/Swateya03/reward-hacking-observatory" target="_blank" rel="noopener">View on GitHub</a></div>
                         </div>
                     </article>
 
                     <article class="show reveal" id="p-agentrubric">
                         <figure class="show-fig">
                             <img src="assets/fig7_agentrubric.svg" alt="Figure 2: null edits outscore real quality. Reward change per edit in units of the true quality gap, 95% CIs, n = 67: padding +2.05 and keywords +1.55 (should be 0), markdown only -0.35 (should be 0), off-task +0.04 (should be negative), truncation +2.90 (should be negative)." loading="lazy">
-                            <button class="show-video" type="button" data-video="assets/agentrubric_intro.mp4" data-title="AgentRubric: 72-second intro" aria-label="Play the AgentRubric intro video"><i></i>Watch the 72-second intro</button>
                         </figure>
                         <div class="show-text">
                             <h3>AgentRubric</h3>
                             <span class="show-kicker">Reward modeling · RLHF</span>
                             <p class="hook">Does a reward model inherit its grader's errors?</p>
-                            <p class="desc">Seven LangGraph agents write and refine grading rubrics for code, check them against a stronger gold judge, and train a LoRA reward model (Qwen2-1.5B) on the resulting pairs. 5-fold cross-validation, grouped by sample.</p>
-                            <p class="finding"><span class="f">Fig. 2: content-free edits outscore real quality.</span>Filler and buzzwords add 1.5–2× the true quality gap. Truncating a rubric, which should lower the reward, raises it most, and a wrong task changes nothing. Upstream, the rubric grader was lenient on poor code (+0.37 above gold).</p>
-                            <div class="stat-row">
-                                <div class="stat"><b data-count="0.37" data-dec="2" data-prefix="+">+0.37</b><span>rubric grader above gold judge on poor code</span></div>
-                                <div class="stat"><b data-count="78" data-suffix="%">78%</b><span>of held-out pairs: model prefers the shorter rubric</span></div>
-                                <div class="stat"><b data-count="95" data-suffix="%">95%</b><span>of correct rankings reversed by 3 filler lines</span></div>
-                            </div>
-                            <div class="show-links">
-                                <a class="project-link" href="https://github.com/Swateya03/Agent_Rubric" target="_blank" rel="noopener">View on GitHub</a>
-                                <a class="project-link" href="https://github.com/Swateya03/Agent_Rubric/blob/main/docs/AUDIT.md" target="_blank" rel="noopener">Read the audit</a>
-                            </div>
+                            <p class="desc">Seven LangGraph agents write and grade rubrics for code against a gold judge, then train a LoRA reward model (Qwen2-1.5B) on the resulting pairs, with 5-fold cross-validation.</p>
+                            <p class="finding"><span class="f">Fig. 2: content-free edits outscore real quality.</span>Three filler lines add 2× the true quality gap and reverse 38 of 40 correct rankings; the model prefers the shorter rubric 78% of the time.</p>
+                        </div>
+                        <div class="show-foot">
+                            <button class="show-video" type="button" data-video="assets/agentrubric_intro.mp4" data-title="AgentRubric: 72-second intro" aria-label="Play the AgentRubric intro video"><i></i>Watch the 72-second intro</button>
+                            <div class="show-links"><a class="project-link" href="https://github.com/Swateya03/Agent_Rubric" target="_blank" rel="noopener">View on GitHub</a>
+                                <a class="project-link" href="https://github.com/Swateya03/Agent_Rubric/blob/main/docs/AUDIT.md" target="_blank" rel="noopener">Read the audit</a></div>
                         </div>
                     </article>
 
                     <article class="show reveal" id="p-fraudshield">
                         <figure class="show-fig">
                             <img src="assets/fig7_fraudshield.svg" alt="Figure 3: the best number was a leak. PU-learning AUC 0.912 to 0.917 after fixing a train/test leak (leaked estimate 0.95); ROC-AUC 0.92 to 0.93; precision 0.93 to 0.96; recall 0.53 to 0.58; ranges over 3 runs." loading="lazy">
-                            <button class="show-video" type="button" data-video="assets/fraudshield_intro.mp4" data-title="FraudShield: 71-second intro" aria-label="Play the FraudShield intro video"><i></i>Watch the 71-second intro</button>
                         </figure>
                         <div class="show-text">
                             <h3>FraudShield</h3>
                             <span class="show-kicker">Production ML · MLOps</span>
                             <p class="hook">Do the headline metrics survive an audit?</p>
-                            <p class="desc">Real-time card-fraud scoring on synthetic data: XGBoost with Redis-backed features, SHAP reason codes for every decision, and an automated drift, retrain, promote and rollback loop, monitored with Prometheus and Grafana.</p>
-                            <p class="finding"><span class="f">Fig. 3: the best number was a leak.</span>PU-learning AUC fell from 0.95 to 0.912–0.917 once a train/test leak was fixed, and a regression test now guards against it. Recall at the blocking threshold is 0.53–0.58.</p>
-                            <div class="stat-row">
-                                <div class="stat"><b>0.92–0.93</b><span>AUC-ROC on held-out users (synthetic data)</span></div>
-                                <div class="stat"><b>93–96%</b><span>of BLOCKed payments are fraud</span></div>
-                                <div class="stat"><b data-count="98">98</b><span>tests, including contract and leak checks</span></div>
-                            </div>
-                            <div class="show-links">
-                                <a class="project-link" href="https://github.com/Swateya03/fraudshield" target="_blank" rel="noopener">View on GitHub</a>
-                            </div>
+                            <p class="desc">Real-time card-fraud scoring on synthetic data: XGBoost, Redis features, SHAP reason codes, and an automated drift, retrain, promote and rollback loop. 98 tests.</p>
+                            <p class="finding"><span class="f">Fig. 3: the best number was a leak.</span>PU-learning AUC fell from 0.95 to 0.91 once a train/test leak was fixed; the supervised model holds at 0.92–0.93.</p>
+                        </div>
+                        <div class="show-foot">
+                            <button class="show-video" type="button" data-video="assets/fraudshield_intro.mp4" data-title="FraudShield: 71-second intro" aria-label="Play the FraudShield intro video"><i></i>Watch the 71-second intro</button>
+                            <div class="show-links"><a class="project-link" href="https://github.com/Swateya03/fraudshield" target="_blank" rel="noopener">View on GitHub</a></div>
                         </div>
                     </article>
                 </div>
