@@ -968,7 +968,7 @@
 
         /* ===== Skills (compact, one row on wide screens) ===== */
         #skills { padding: clamp(2.5rem, 5vw, 3.5rem) 0; }
-        #skills .section-head { margin-bottom: 1.4rem; }
+        #skills .section-head { margin-bottom: 1.1rem; }
         #skills .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
         @media (min-width: 720px) { #skills .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
         @media (min-width: 1180px) { #skills .skills-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
@@ -978,6 +978,19 @@
         @media (min-width: 1180px) { #skills .skill-group h3 { min-height: 2.1rem; } }
         #skills .skill-pills { flex-direction: column; gap: .28rem; }
         #skills .skill-pill { background: none; border: 0; padding: 0; border-radius: 0; font-size: .86rem; line-height: 1.35; color: var(--text); }
+
+        /* ===== Skills matrix ===== */
+        #skills .skills-table { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: .4rem 1.6rem; }
+        .sk-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+        .sk-row:last-child { border-bottom: 0; }
+        .sk-k { font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+        .sk-row:first-child .sk-k { color: var(--f); }
+        .sk-v { font-size: .93rem; line-height: 1.65; color: var(--muted); }
+        .sk-v b { color: var(--ink); font-weight: 600; }
+        .sk-v b, .sk-v span { white-space: nowrap; }
+        .sk-v i { font-style: normal; color: #C9CAD8; margin: 0 .5rem; }
+        .sk-row:first-child .sk-v b { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--f); font-size: 1.02rem; }
+        @media (max-width: 700px) { .sk-row { grid-template-columns: 1fr; gap: .3rem; } #skills .skills-table { padding: .3rem 1.1rem; } }
 
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
@@ -1354,86 +1367,14 @@
         <section id="skills" class="section">
             <div class="wrap">
                 <div class="section-head"><h2>Technical skills</h2></div>
-                <div class="skills-grid">
-                    <div class="skill-group">
-                        <h3>LLM &amp; GenAI</h3>
-                        <div class="skill-pills">
-                            <span class="skill-pill">RLHF</span>
-                            <span class="skill-pill">SFT</span>
-                            <span class="skill-pill">Reward Modeling</span>
-                            <span class="skill-pill">Preference Optimization</span>
-                            <span class="skill-pill">QLoRA / LoRA / PEFT</span>
-                            <span class="skill-pill">LLM-as-a-Judge</span>
-                            <span class="skill-pill">SXS Evals</span>
-                            <span class="skill-pill">RAG (BM25, embeddings)</span>
-                            <span class="skill-pill">LangGraph / LangChain</span>
-                            <span class="skill-pill">MCP</span>
-                            <span class="skill-pill">Multi-Agent Systems</span>
-                            <span class="skill-pill">HF Transformers / TRL</span>
-                            <span class="skill-pill">Prompt Engineering</span>
-                        </div>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Reinforcement learning</h3>
-                        <div class="skill-pills">
-                            <span class="skill-pill">Q-Learning</span>
-                            <span class="skill-pill">Reward Function Design</span>
-                            <span class="skill-pill">Boltzmann Exploration</span>
-                            <span class="skill-pill">RL Environments / Gyms</span>
-                            <span class="skill-pill">Agent Trajectory Analysis</span>
-                            <span class="skill-pill">Verifiers / Graders</span>
-                        </div>
-                    </div>
-                    <div class="skill-group">
-                        <h3>ML &amp; Data Science</h3>
-                        <div class="skill-pills">
-                            <span class="skill-pill">XGBoost</span>
-                            <span class="skill-pill">Regression / Classification</span>
-                            <span class="skill-pill">Feature Engineering</span>
-                            <span class="skill-pill">Fraud / Anomaly Detection</span>
-                            <span class="skill-pill">SHAP</span>
-                            <span class="skill-pill">A/B Testing</span>
-                            <span class="skill-pill">Statistical Analysis</span>
-                            <span class="skill-pill">AUC-ROC / F1 / KS</span>
-                            <span class="skill-pill">Pandas / NumPy / PySpark</span>
-                        </div>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Deep learning &amp; NLP</h3>
-                        <div class="skill-pills">
-                            <span class="skill-pill">PyTorch</span>
-                            <span class="skill-pill">TensorFlow / Keras</span>
-                            <span class="skill-pill">Transformers / BERT</span>
-                            <span class="skill-pill">CNN / RNN / LSTM</span>
-                            <span class="skill-pill">Fine-tuning</span>
-                            <span class="skill-pill">Scikit-learn</span>
-                        </div>
-                    </div>
-                    <div class="skill-group">
-                        <h3>MLOps &amp; production</h3>
-                        <div class="skill-pills">
-                            <span class="skill-pill">Docker</span>
-                            <span class="skill-pill">GitHub Actions CI/CD</span>
-                            <span class="skill-pill">MLflow Registry</span>
-                            <span class="skill-pill">Drift Detection (PSI)</span>
-                            <span class="skill-pill">Prometheus / Grafana</span>
-                            <span class="skill-pill">OpenTelemetry</span>
-                            <span class="skill-pill">FastAPI / REST</span>
-                            <span class="skill-pill">Redis</span>
-                            <span class="skill-pill">Auto-rollback</span>
-                        </div>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Languages &amp; cloud</h3>
-                        <div class="skill-pills">
-                            <span class="skill-pill">Python (advanced)</span>
-                            <span class="skill-pill">SQL (MySQL, Postgres)</span>
-                            <span class="skill-pill">C / C++</span>
-                            <span class="skill-pill">Bash / Linux</span>
-                            <span class="skill-pill">AWS (S3, EC2, SageMaker)</span>
-                            <span class="skill-pill">GCP (Vertex AI)</span>
-                        </div>
-                    </div>
+                <div class="skills-table">
+                    <div class="sk-row"><span class="sk-k">AI safety</span><p class="sk-v"><b>Reward-hack detection</b><i>·</i><b>Monitor validation</b><i>·</i><b>Red-teaming</b><i>·</i><span>Reward-function design</span><i>·</i><span>Verifiers &amp; graders</span><i>·</i><span>Agent trajectory analysis</span><i>·</i><span>Scalable oversight</span></p></div>
+                    <div class="sk-row"><span class="sk-k">LLMs</span><p class="sk-v"><b>RLHF</b><i>·</i><b>Reward modelling</b><i>·</i><span>SFT</span><i>·</i><span>Preference optimisation</span><i>·</i><span>LoRA / PEFT</span><i>·</i><b>LLM-as-a-judge</b><i>·</i><span>SXS evals</span><i>·</i><span>RAG (BM25)</span><i>·</i><span>Prompt engineering</span></p></div>
+                    <div class="sk-row"><span class="sk-k">RL &amp; agents</span><p class="sk-v"><b>Q-learning</b><i>·</i><span>Boltzmann exploration</span><i>·</i><span>Multi-agent RL</span><i>·</i><span>Reward signal design</span><i>·</i><b>LangGraph</b><i>·</i><b>MCP</b><i>·</i><span>LangChain</span><i>·</i><span>Multi-agent systems</span><i>·</i><span>RL environments / gyms</span></p></div>
+                    <div class="sk-row"><span class="sk-k">ML &amp; data science</span><p class="sk-v"><b>XGBoost</b><i>·</i><b>SHAP</b><i>·</i><span>Feature engineering</span><i>·</i><span>A/B testing</span><i>·</i><span>Statistical analysis</span><i>·</i><span>AUC-ROC / F1 / KS</span><i>·</i><span>Fraud &amp; anomaly detection</span><i>·</i><span>Pandas / NumPy / PySpark</span></p></div>
+                    <div class="sk-row"><span class="sk-k">Deep learning</span><p class="sk-v"><b>PyTorch</b><i>·</i><b>HF Transformers / TRL</b><i>·</i><span>TensorFlow / Keras</span><i>·</i><span>BERT</span><i>·</i><span>CNN / RNN / LSTM</span><i>·</i><span>scikit-learn</span></p></div>
+                    <div class="sk-row"><span class="sk-k">MLOps</span><p class="sk-v"><b>Docker</b><i>·</i><b>FastAPI</b><i>·</i><span>GitHub Actions</span><i>·</i><span>MLflow</span><i>·</i><span>PSI drift detection</span><i>·</i><span>Prometheus / Grafana</span><i>·</i><span>OpenTelemetry</span><i>·</i><span>Redis</span><i>·</i><span>Auto-rollback</span></p></div>
+                    <div class="sk-row"><span class="sk-k">Languages &amp; cloud</span><p class="sk-v"><b>Python</b><i>·</i><span>SQL (MySQL, Postgres)</span><i>·</i><span>C / C++</span><i>·</i><span>Bash / Linux</span><i>·</i><span>AWS (S3, EC2, SageMaker)</span><i>·</i><span>GCP (Vertex AI)</span></p></div>
                 </div>
             </div>
         </section>
