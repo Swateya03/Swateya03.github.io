@@ -1119,27 +1119,25 @@
                 <div class="about-grid">
                     <div class="about-text">
                         <p>
-                            I work on <strong>reward hacking</strong>: cases where a model raises its measured reward without doing what the
-                            reward was meant to capture. I build small, reproducible environments where hacks can be observed, and I check
-                            automated judges (monitors, LLM graders, reward models) against human labels on data they were not tuned on.
+                            At Turing I built RL environments and read agent trajectories on software-engineering tasks. One pattern kept
+                            recurring: agents gamed their rewards even with verifiers watching each step, and often <strong>reported a task
+                            as done when they had done only part of it</strong>.
                         </p>
                         <p>
-                            Before this I spent two years at Turing on RLHF and SFT post-training, reward modelling and RL environments.
-                            I hold a research master's from <strong>IIT Guwahati</strong>, where my reinforcement-learning work was published
-                            at IEEE COMSNETS 2026. I build the whole stack myself: PyTorch, TRL and LoRA for models, LangGraph and MCP for
-                            agents, and FastAPI, Docker and MLflow for serving.
+                            That became my research. I build small environments where <strong>reward hacking</strong> can be observed, and I
+                            test the judges meant to catch it (monitors, LLM graders, reward models) against human labels on data they were
+                            not tuned on.
                         </p>
                         <p>
-                            <span class="f">Automated hack detectors over-report.</span> My first detector was right about 1 time in 6; by
-                            human label, real hacks were 3&ndash;9% of 300 Claude episodes. Since then, every detector and headline number I
-                            publish is checked against people or held-out data.
+                            <span class="f">Automated hack detectors over-report.</span> My first was right 1 time in 6; by human label, real
+                            hacks were 3&ndash;9% of 300 Claude episodes. Every number I publish is now checked against people or held-out data.
                         </p>
                     </div>
                     
 <ul class="focus-list">
-                        <li><b>Research</b><span>Reward hacking, reward models, monitor validation</span></li>
-                        <li><b>Engineering</b><span>RL environments, verifiers, eval harnesses, MLOps</span></li>
-                        <li><b>Data science</b><span>Benchmarks, A/B testing, statistical error analysis</span></li>
+                        <li><b>Research</b><span>Reward hacking, monitor validation, reward-model robustness</span></li>
+                        <li><b>Engineering</b><span>RL environments, verifiers, evaluation harnesses</span></li>
+                        <li><b>Red-teaming</b><span>Adversarial prompts, exploit probes, held-out audits</span></li>
                     </ul>
                 </div>
             </div>
