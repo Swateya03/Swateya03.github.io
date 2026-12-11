@@ -7,7 +7,11 @@
     <meta name="description" content="AI alignment researcher and ML/AI engineer working on reward hacking, reward models and the monitors meant to catch them. IEEE-published RL researcher.">
     <meta property="og:title" content="Swateya Gupta — AI Safety · Reward Hacking & Scalable Oversight">
     <meta property="og:description" content="When optimisation outpaces oversight: testbeds for reward hacking, reward models and hack monitors.">
-    <meta property="og:image" content="https://swateya03.github.io/assets/observatory_poster.jpg">
+    <meta property="og:image" content="https://swateya03.github.io/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://swateya03.github.io/assets/og.png">
     <meta name="theme-color" content="#0A1020">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -383,7 +387,7 @@
         @media (max-width: 760px) { .rq-grid { grid-template-columns: 1fr; } }
         @media (min-width: 1100px) { .rq-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-        .section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+        .section { padding: clamp(2.5rem, 5vw, 3.5rem) 0; }
         .section + .section { border-top: 1px solid var(--line); }
 
         .section-head {
@@ -392,7 +396,7 @@
             justify-content: space-between;
             gap: 1rem;
             flex-wrap: wrap;
-            margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+            margin-bottom: 1.4rem;
         }
 
         .section h2 {
@@ -717,7 +721,7 @@
             width: 108px;
             aspect-ratio: 1;
             border-radius: 14px;
-            background: var(--ink);
+            background: linear-gradient(135deg, #060A18, #0C1430);
             color: #fff;
             padding: 0.5rem;
         }
@@ -1055,6 +1059,16 @@
         .sk-v i { display: none; }
         @media (max-width: 700px) { .sk-row { grid-template-columns: minmax(0, 1fr); } }
 
+        /* ===== Final polish ===== */
+        .now-strip .wrap { flex-wrap: nowrap; align-items: center; }
+        .now-strip .now-pill { flex: none; }
+        .now-strip .wrap > span:last-child { flex: 1; min-width: 0; }
+        /* page ends in one dark block: skills band, contact, footer */
+        #contact { background: linear-gradient(135deg, #060A18 0%, #0C1430 55%, #191243 100%); border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0; }
+        #skills { padding-bottom: clamp(2rem, 4vw, 3rem); }
+        #contact .contact { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.10); }
+        footer { background: #0A1020; color: rgba(255,255,255,0.5); }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
@@ -1208,7 +1222,7 @@
                     <p class="tagline">AI Safety Researcher · Reward Hacking · Oversight</p>
 
                     <div class="facts">
-                        <div class="fact"><b>2 years</b><span>RLHF, reward modelling and RL environments</span></div>
+                        <div class="fact"><b>2 years</b><span>RLHF, reward models, RL environments</span></div>
                         <div class="fact"><b>IEEE</b><span>COMSNETS 2026, RL publication</span></div>
                         <div class="fact"><b>GATE top 5%</b><span>all-India rank</span></div>
                     </div>
