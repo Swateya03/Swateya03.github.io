@@ -920,7 +920,10 @@
         .ab-finding .f { font-size: 1.12rem; }
         .ab-next { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 1.2rem; padding: 1.1rem 1.6rem; }
         .ab-next .ab-tag { white-space: nowrap; }
-        .ab-line { font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.45; color: var(--ink); }
+        .ab-line { font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.45; color: #fff; border-left: 3px solid var(--amber); padding-left: .9rem; }
+        .ab-line em { color: #2DD4BF; }
+        .ab-next { background: radial-gradient(500px 200px at 90% 0%, rgba(45,212,191,0.14), transparent 60%), linear-gradient(135deg, #060A18 0%, #0C1430 55%, #191243 100%); border-color: transparent; padding: 1.3rem 1.6rem; }
+        .ab-next .ab-tag { color: #2DD4BF; }
         @media (max-width: 760px) { .ab-next { flex-direction: column; gap: .5rem; } }
         .ab-skills { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
         .ab-skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.2rem 1.4rem; }
@@ -1261,7 +1264,7 @@
                     </article>
                     <article class="ab-card ab-next reveal">
                         <span class="ab-tag">Where I'm heading</span>
-                        <p class="ab-line">Next, I want to study model internals, not just behaviour. That matters for safety, and possibly for model welfare and consciousness.</p>
+                        <p class="ab-line">Next, I want to study <em>model internals</em>, not just behaviour. That matters for safety, and possibly for <em>model welfare and consciousness</em>.</p>
                     </article>
                     <div class="ab-skills">
                         <div class="ab-skill reveal"><span class="ab-k">Research</span><ul><li>Reward hacking</li><li>Monitor validation</li><li>Reward-model robustness</li></ul></div>
