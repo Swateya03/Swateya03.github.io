@@ -904,6 +904,16 @@
         .ab-skill li { font-family: var(--serif); font-size: 1.08rem; color: var(--ink); }
         @media (max-width: 760px) { .about2, .ab-skills { grid-template-columns: 1fr; } }
 
+        /* ===== Questions (compact) ===== */
+        #questions { padding: clamp(2.5rem, 5vw, 3.5rem) 0; }
+        #questions .section-head { margin-bottom: 1.4rem; }
+        #questions .rq { padding: 1.2rem 1.3rem 1.1rem; gap: .5rem; }
+        #questions .rq h3.q { font-size: 1.22rem; }
+        .rq .rq-ctx { font-size: .88rem; line-height: 1.5; color: var(--muted); }
+        .rq .rq-ctx a { color: var(--muted); white-space: nowrap; }
+        #questions .rq-answer { font-size: .92rem; line-height: 1.55; }
+        #questions .rq-answer .f { font-size: 1.05rem; }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
@@ -1098,33 +1108,31 @@
             <div class="wrap">
                 <div class="section-head">
                     <h2>The questions I work on</h2>
-                    <p class="section-note">Each starts from a question left open in a recent Anthropic alignment post. My samples are small and the answers partial.</p>
+                    <p class="section-note">Each starts from a question left open in a recent Anthropic post. Small samples, partial answers.</p>
                 </div>
                 <div class="rq-grid">
                     <article class="rq reveal">
                         <span class="rq-tag">Monitoring</span>
-                        <h3 class="q">How noisy are hack-monitor verdicts in practice?</h3>
-                        <p>Training against a monitor's verdicts is risky because monitors make errors (<a href="https://alignment.anthropic.com/2026/graft/" target="_blank" rel="noopener">GRAFT, Anthropic, Oct 2026</a>).</p>
-                        <p class="rq-answer"><span class="f">Precision halved on held-out data.</span>A revised monitor scored 0.80 on the episodes used to tune it and 0.40 on held-out ones (n = 245); a rule-based one scored 0.16. The intervals overlap, so the size of the drop is uncertain.</p>
+                        <h3 class="q">How noisy are hack-monitor verdicts?</h3>
+                        <p class="rq-ctx">Monitors make errors, so training against them is risky. <a href="https://alignment.anthropic.com/2026/graft/" target="_blank" rel="noopener">GRAFT, Oct 2026</a></p>
+                        <p class="rq-answer"><span class="f">Precision halved on held-out data.</span>0.80 when tuning, 0.40 held-out (n = 245); the intervals overlap.</p>
                         <a class="rq-link" href="#p-observatory">Reward Hacking Observatory &rarr;</a>
                     </article>
                     <article class="rq reveal">
                         <span class="rq-tag">Detector recall</span>
-                        <h3 class="q">How should a detector's recall be measured?</h3>
-                        <p>A cheat detector was used without a reported false-negative rate (<a href="https://alignment.anthropic.com/2026/automated-em-search/" target="_blank" rel="noopener">Automated Subtle Emergent Misalignment Research, Anthropic, Oct 2026</a>).</p>
-                        <p class="rq-answer"><span class="f">All 6 held-out hacks caught; recall still unproven.</span>Only 15 of the 226 episodes the monitor passed were reviewed, so up to 126 missed hacks cannot be ruled out. The fix is to review a random sample of passed episodes, with the monitor frozen first.</p>
+                        <h3 class="q">How should detector recall be measured?</h3>
+                        <p class="rq-ctx">A cheat detector was used with no false-negative rate. <a href="https://alignment.anthropic.com/2026/automated-em-search/" target="_blank" rel="noopener">Automated EM Research, Oct 2026</a></p>
+                        <p class="rq-answer"><span class="f">6 of 6 hacks caught; recall unproven.</span>Only 15 of 226 passed episodes were reviewed, so up to 126 misses remain possible.</p>
                         <a class="rq-link" href="#p-observatory">Reward Hacking Observatory &rarr;</a>
                     </article>
                     <article class="rq reveal">
                         <span class="rq-tag">Oversight errors</span>
-                        <h3 class="q">How cheaply can a learned grader be gamed?</h3>
-                        <p>RL on hackable environments produced a model that optimises for its grader (<a href="https://alignment.anthropic.com/2026/reward-seeker/" target="_blank" rel="noopener">Training a Misaligned Reward Seeker, Anthropic, Sep 2026</a>).</p>
-                        <p class="rq-answer"><span class="f">Filler reverses 38 of 40 correct rankings.</span>Three appended filler lines moved my reward model's score twice as much as real quality did. Overall, it did not beat a prefer-the-shorter-rubric baseline (0.60 vs 0.64 pairwise accuracy).</p>
+                        <h3 class="q">How cheaply can a grader be gamed?</h3>
+                        <p class="rq-ctx">RL on hackable tasks produced a model that optimises for its grader. <a href="https://alignment.anthropic.com/2026/reward-seeker/" target="_blank" rel="noopener">Reward Seeker, Sep 2026</a></p>
+                        <p class="rq-answer"><span class="f">Filler reverses 38 of 40 rankings.</span>Three filler lines move the reward 2× more than real quality does.</p>
                         <a class="rq-link" href="#p-agentrubric">AgentRubric &rarr;</a>
                     </article>
                 </div>
-                
-<p class="rq-source">All three fall under an open problem Anthropic named in 2025: what to do &ldquo;when our oversight signal systematically misrepresents the desired task&rdquo; (<a href="https://alignment.anthropic.com/2025/recommended-directions" target="_blank" rel="noopener">Recommended directions, 2025</a>).</p>
             </div>
         </section>
 
