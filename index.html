@@ -992,6 +992,19 @@
         .sk-row:first-child .sk-v b { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--f); font-size: 1.02rem; }
         @media (max-width: 700px) { .sk-row { grid-template-columns: 1fr; gap: .3rem; } #skills .skills-table { padding: .3rem 1.1rem; } }
 
+        /* ===== Publications & achievements ===== */
+        .pa-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+        .pa-col { display: grid; gap: 1rem; align-content: start; }
+        .pa-col .pub { padding: 1.4rem; gap: 1.2rem; }
+        .pa-col .pub h3 { font-size: 1.15rem; }
+        .pa-col .pub p { line-height: 1.6; margin-bottom: .8rem; }
+        .ach-list { list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: .3rem 1.4rem; }
+        .ach-list li { display: grid; gap: .1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+        .ach-list li:last-child { border-bottom: 0; }
+        .ach-list b { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+        .ach-list li > span:last-child { font-size: .9rem; color: var(--muted); }
+        @media (max-width: 860px) { .pa-grid { grid-template-columns: 1fr; } }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
@@ -1365,19 +1378,32 @@
         <!-- Publications -->
         <section id="publications" class="section">
             <div class="wrap">
-                <div class="section-head"><h2>Publications</h2></div>
-                <article class="pub">
-                    <div class="pub-venue"><b>IEEE COMSNETS</b><span>2026</span></div>
-                    <div>
-                        <h3>BUFD-Q: Boltzmann-Guided Q-Learning for Optimized 3D UAV Deployment in Flood-Affected Wireless Networks</h3>
-                        <div class="authors">Swateya Gupta, et al.</div>
-                        <p>Proposed BUFD-Q, a centralized Q-learning framework with Boltzmann exploration for adaptive 3D UAV base-station deployment in post-flood 5G networks — applying reinforcement learning to restore wireless connectivity in disaster-affected regions.</p>
-                        <div class="link-row">
-                            <a class="chip-link" href="https://ieeexplore.ieee.org/document/11418078" target="_blank" rel="noopener">Read on IEEE Xplore</a>
-                            <a class="chip-link" href="https://github.com/Swateya03/BUFD-Q" target="_blank" rel="noopener">Code on GitHub</a>
-                        </div>
+                <div class="section-head"><h2>Publications &amp; achievements</h2></div>
+                <div class="pa-grid">
+                    <div class="pa-col">
+                        <span class="xe-label">Publication</span>
+                        <article class="pub">
+                            <div class="pub-venue"><b>IEEE COMSNETS</b><span>2026</span></div>
+                            <div>
+                                <h3>BUFD-Q: Boltzmann-Guided Q-Learning for Optimized 3D UAV Deployment in Flood-Affected Wireless Networks</h3>
+                                <div class="authors">Swateya Gupta, et al.</div>
+                                <p>Q-learning with Boltzmann exploration for adaptive 3D UAV base-station placement, restoring 5G coverage after floods.</p>
+                                <div class="link-row">
+                                    <a class="chip-link" href="https://ieeexplore.ieee.org/document/11418078" target="_blank" rel="noopener">Read on IEEE Xplore</a>
+                                    <a class="chip-link" href="https://github.com/Swateya03/BUFD-Q" target="_blank" rel="noopener">Code on GitHub</a>
+                                </div>
+                            </div>
+                        </article>
                     </div>
-                </article>
+                    <div class="pa-col" id="achievements">
+                        <span class="xe-label">Achievements &amp; leadership</span>
+                        <ul class="ach-list">
+                            <li><span class="xe-when">2022</span><b>GATE (EEE), top 5% all-India</b><span>National graduate engineering examination.</span></li>
+                            <li><span class="xe-when">2023 – 2024</span><b>Hostel General Secretary, IIT Guwahati</b><span>Elected by 500+ residents; led 6 secretaries and 50+ events.</span></li>
+                            <li><span class="xe-when">2024</span><b>Inter-hostel sports medals, IIT Guwahati</b><span>Bronze in badminton, silver in football.</span></li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </section>
 
