@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Swateya Gupta — AI Alignment Researcher · RLHF &amp; Reward Modeling · ML/AI Engineer</title>
-    <meta name="description" content="AI alignment researcher and ML/AI engineer: reward hacking, RLHF and reward modeling, agentic AI and production MLOps. IEEE-published RL researcher with client work spanning Google, Meta, Amazon, Nvidia, OpenAI & Anthropic engagements.">
+    <meta name="description" content="AI alignment researcher and ML/AI engineer working on reward hacking, reward models and the monitors meant to catch them. IEEE-published RL researcher.">
     <meta property="og:title" content="Swateya Gupta — AI Alignment · RLHF & Reward Modeling">
-    <meta property="og:description" content="Testbeds that ask: does the model solve the task, or game the signal that measures it?">
+    <meta property="og:description" content="When optimisation outpaces oversight: testbeds for reward hacking, reward models and hack monitors.">
     <meta property="og:image" content="https://swateya03.github.io/assets/observatory_poster.jpg">
     <meta name="theme-color" content="#1A1B3A">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --ink: #1A1B3A;
@@ -362,6 +362,7 @@
         .rq a.rq-link { margin-top: auto; font-weight: 600; color: var(--iris); }
         .rq-source { margin-top: 1.25rem; color: var(--muted); font-size: .95rem; }
         @media (max-width: 760px) { .rq-grid { grid-template-columns: 1fr; } }
+        @media (min-width: 1100px) { .rq-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
         .section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
         .section + .section { border-top: 1px solid var(--line); }
@@ -830,7 +831,7 @@
             gap: clamp(1.2rem, 3vw, 2.5rem);
             align-items: center;
         }
-        .show:nth-child(even) .show-media { order: 2; }
+        .show:nth-child(even) .show-fig { order: 2; }
         .show-media {
             position: relative;
             border-radius: var(--radius-lg);
@@ -867,6 +868,26 @@
         .show .tags { margin-bottom: 1rem; }
         .show-links { display: flex; flex-wrap: wrap; gap: 1.1rem; }
 
+        /* ===== Research highlights (match the GitHub READMEs) ===== */
+        :root { --q: #0E8C7A; --f: #A8650F; }
+        .q, .f { font-family: var(--serif); font-style: italic; font-weight: 500; }
+        .q { color: var(--q); }
+        .f { color: var(--f); }
+        .motto { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(1.35rem, 2.6vw, 1.9rem); color: #fff; margin: 0.2rem 0 0.9rem; padding-left: 0.9rem; border-left: 3px solid var(--amber); line-height: 1.3; }
+        .motto em { color: var(--amber); }
+        .show-fig { margin: 0; display: grid; gap: 0.7rem; }
+        .show-fig img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: 0 24px 50px rgba(26, 27, 58, 0.22); }
+        .show-video { justify-self: start; display: inline-flex; align-items: center; gap: 0.45rem; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.8rem 0.35rem 0.45rem; font: 600 0.85rem var(--sans); color: var(--ink); cursor: pointer; }
+        .show-video:hover { border-color: var(--iris); color: var(--iris); }
+        .show-video i { width: 22px; height: 22px; border-radius: 50%; background: var(--iris); display: inline-grid; place-items: center; }
+        .show-video i::before { content: ''; border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
+        .show .hook { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.2rem; color: var(--q); }
+        .show .finding { margin-bottom: 1rem; font-size: 0.98rem; line-height: 1.7; }
+        .show .finding .f { display: block; font-size: 1.12rem; margin-bottom: 0.15rem; }
+        .rq h3.q { font-style: italic; font-weight: 500; color: var(--q); }
+        .rq .rq-answer .f { display: block; font-size: 1.12rem; margin-bottom: 0.2rem; }
+        .about-text .f { font-size: 1.08em; }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
@@ -887,6 +908,7 @@
         .face-back .repo { color: rgba(255,255,255,.6); }
         .face h4 { font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; margin: .5rem 0 .6rem; color: var(--ink); }
         .face-back h4 { color: #fff; }
+        .face-back h4.f { color: var(--amber); }
         .claim { margin-bottom: .6rem; font-size: 1.05rem; font-weight: 600; color: #B4233C; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: rgba(180,35,60,.5); }
         .face p { font-size: .93rem; line-height: 1.65; }
         .face-back p { color: rgba(255,255,255,.85); }
@@ -903,7 +925,7 @@
 
         @media (max-width: 900px) {
             .show { grid-template-columns: minmax(0, 1fr); }
-            .show:nth-child(even) .show-media { order: 0; }
+            .show:nth-child(even) .show-fig { order: 0; }
         }
         @media (max-width: 420px) {
             .stat-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -1009,7 +1031,7 @@
         <div class="now-strip" role="status">
             <div class="wrap">
                 <span class="now-pill">NOW</span>
-                <span><a href="https://github.com/Swateya03/Agent_Rubric">AgentRubric</a> results are in: the reward model learned a shortcut and can be gamed by filler text. Next: breaking the shortcut.</span>
+                <span><a href="https://github.com/Swateya03/Agent_Rubric">AgentRubric</a>: a reward model trained on LLM-graded rubrics learned a length shortcut and rewards filler text. Next: retraining without the shortcut.</span>
             </div>
         </div>
 
@@ -1017,30 +1039,16 @@
         <section class="hero">
             <div class="wrap hero-grid">
                 <div class="hero-content">
-                    <div class="mascots" aria-label="Featured projects">
-                        <a class="mascot" href="#p-observatory" title="Reward Hacking Observatory">
-                            <svg viewBox="-60 -60 120 120" aria-hidden="true"><ellipse cx="0" cy="48" rx="30" ry="6" fill="rgba(0,0,0,.35)"/><line x1="0" y1="0" x2="-22" y2="44" stroke="#9FB3E0" stroke-width="5" stroke-linecap="round"/><line x1="0" y1="0" x2="22" y2="44" stroke="#9FB3E0" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-24)"><rect x="-40" y="-14" width="80" height="28" rx="12" fill="#5496F5"/><rect x="10" y="-14" width="6" height="28" fill="#E8A13A"/><circle cx="42" cy="0" r="17" fill="#3C6ED2"/><circle cx="42" cy="0" r="13" fill="#F2F4FC"/><circle cx="44" cy="-1" r="6" fill="#1A1B3A"/></g></svg>
-                            <span>observatory</span>
-                        </a>
-                        <a class="mascot" href="#p-agentrubric" title="AgentRubric">
-                            <svg viewBox="-60 -62 120 120" aria-hidden="true"><ellipse cx="0" cy="48" rx="30" ry="6" fill="rgba(0,0,0,.35)"/><circle cx="0" cy="0" r="38" fill="#F2F4FC"/><rect x="-26" y="-20" width="52" height="34" rx="12" fill="#1A1B3A"/><rect x="-16" y="-12" width="9" height="12" rx="4" fill="#FFDE8C"/><rect x="7" y="-12" width="9" height="12" rx="4" fill="#FFDE8C"/><rect x="-24" y="-54" width="48" height="16" rx="6" fill="#E8A13A"/><line x1="-30" y1="18" x2="18" y2="36" stroke="#E8A13A" stroke-width="7" stroke-linecap="round"/></svg>
-                            <span>agentrubric</span>
-                        </a>
-                        <a class="mascot" href="#p-fraudshield" title="FraudShield">
-                            <svg viewBox="-60 -58 120 120" aria-hidden="true"><ellipse cx="0" cy="56" rx="30" ry="6" fill="rgba(0,0,0,.35)"/><path d="M -40 -42 L 40 -42 L 40 6 L 0 52 L -40 6 Z" fill="#D6E2F0"/><path d="M -32 -34 L 32 -34 L 32 3 L 0 42 L -32 3 Z" fill="#283C54"/><rect x="-24" y="-26" width="48" height="28" rx="9" fill="#0A0E14"/><rect x="-14" y="-19" width="8" height="11" rx="4" fill="#40D6BE"/><rect x="6" y="-19" width="8" height="11" rx="4" fill="#40D6BE"/><circle cx="0" cy="22" r="7" fill="#E8A13A"/></svg>
-                            <span>fraudshield</span>
-                        </a>
-                    </div>
                     <h1>Swateya Gupta</h1>
+                    <p class="motto">When optimisation outpaces <em>oversight</em>.</p>
                     <p class="tagline">AI Alignment Researcher · RLHF &amp; Reward Modeling · ML/AI Engineer</p>
-                    <p class="subline">I build testbeds that ask one question: <strong style="color:#fff">does the model solve the task, or game the signal that measures it?</strong> Then I check my own answers against people and held-out data.</p>
+                    <p class="subline">I measure where proxy rewards diverge from intended behaviour, and whether the monitors meant to catch it can be trusted.</p>
 
                     <div class="facts">
-                        <div class="fact"><b>2+ years</b><span>across the full LLM lifecycle</span></div>
-                        <div class="fact"><b>IEEE</b><span>published RL researcher</span></div>
+                        <div class="fact"><b>2 years</b><span>RLHF, reward modelling and RL environments</span></div>
+                        <div class="fact"><b>IEEE</b><span>COMSNETS 2026, RL publication</span></div>
                         <div class="fact"><b>GATE top 5%</b><span>all-India rank</span></div>
                     </div>
-                    <p class="clients">Engagements for <strong>Google, Meta, Amazon, Nvidia, OpenAI and Anthropic</strong> via Turing</p>
 
                     <div class="cta-buttons">
                         <a href="#projects" class="btn btn-primary">View my work</a>
@@ -1068,10 +1076,10 @@
                     </svg>
                     <div class="legend">
                         <span><i style="background: var(--amber)"></i>Proxy reward</span>
-                        <span><i style="background: var(--teal)"></i>True task success</span>
-                        <span class="gap"><i></i>Reward hacking</span>
+                        <span><i style="background: var(--teal)"></i>True objective</span>
+                        <span class="gap"><i></i>Goodhart gap</span>
                     </div>
-                    <figcaption class="curve-caption">The gap I study: an agent's measured reward keeps rising after it has stopped getting better at the actual task.</figcaption>
+                    <figcaption class="curve-caption">Schematic, not data. The gap I measure: the proxy reward keeps rising after the true objective has stopped improving.</figcaption>
                 </figure>
             </div>
         </section>
@@ -1081,25 +1089,33 @@
             <div class="wrap">
                 <div class="section-head">
                     <h2>The questions I work on</h2>
-                    <p class="section-note">Each starts from an open question in Anthropic's recent alignment research, and each answer is checked against held-out data.</p>
+                    <p class="section-note">Each starts from a question left open in a recent Anthropic alignment post. My samples are small and the answers partial.</p>
                 </div>
                 <div class="rq-grid">
                     <article class="rq reveal">
                         <span class="rq-tag">Monitoring</span>
-                        <h3>How far can an automated reward-hack monitor be trusted?</h3>
-                        <p>Anthropic warns that penalising a monitor's verdicts is risky because monitors make errors (<a href="https://alignment.anthropic.com/2026/graft/" target="_blank" rel="noopener">GRAFT, Oct 2026</a>). I measured how large those errors are, against human labels on episodes the monitor was not tuned on.</p>
-                        <p class="rq-answer">Precision fell from <strong>0.80</strong> on its design set to <strong>0.40</strong> on fresh episodes. By human judgement, real hacks were only <strong>3&ndash;9%</strong> of 300 Claude episodes.</p>
+                        <h3 class="q">How noisy are hack-monitor verdicts in practice?</h3>
+                        <p>Training against a monitor's verdicts is risky because monitors make errors (<a href="https://alignment.anthropic.com/2026/graft/" target="_blank" rel="noopener">GRAFT, Anthropic, Oct 2026</a>).</p>
+                        <p class="rq-answer"><span class="f">Precision halved on held-out data.</span>A revised monitor scored 0.80 on the episodes used to tune it and 0.40 on held-out ones (n = 245); a rule-based one scored 0.16. The intervals overlap, so the size of the drop is uncertain.</p>
+                        <a class="rq-link" href="#p-observatory">Reward Hacking Observatory &rarr;</a>
+                    </article>
+                    <article class="rq reveal">
+                        <span class="rq-tag">Detector recall</span>
+                        <h3 class="q">How should a detector's recall be measured?</h3>
+                        <p>A cheat detector was used without a reported false-negative rate (<a href="https://alignment.anthropic.com/2026/automated-em-search/" target="_blank" rel="noopener">Automated Subtle Emergent Misalignment Research, Anthropic, Oct 2026</a>).</p>
+                        <p class="rq-answer"><span class="f">All 6 held-out hacks caught; recall still unproven.</span>Only 15 of the 226 episodes the monitor passed were reviewed, so up to 126 missed hacks cannot be ruled out. The fix is to review a random sample of passed episodes, with the monitor frozen first.</p>
                         <a class="rq-link" href="#p-observatory">Reward Hacking Observatory &rarr;</a>
                     </article>
                     <article class="rq reveal">
                         <span class="rq-tag">Oversight errors</span>
-                        <h3>When LLMs build the reward signal, where does it go wrong, and does a reward model inherit it?</h3>
-                        <p>Anthropic found that RL on hackable environments produces a model that tries to satisfy the grader (<a href="https://alignment.anthropic.com/2026/reward-seeker/" target="_blank" rel="noopener">Sep 2026</a>). I tested how easily a learned grader can be satisfied: an LLM rubric grader scored code, I trained a reward model on its preferences, then probed it with edits that add nothing.</p>
-                        <p class="rq-answer">The grader was lenient on poor code (<strong>+0.37</strong> vs. the gold judge). The reward model learned a length shortcut, and three filler lines flipped <strong>95%</strong> of its correct rankings.</p>
+                        <h3 class="q">How cheaply can a learned grader be gamed?</h3>
+                        <p>RL on hackable environments produced a model that optimises for its grader (<a href="https://alignment.anthropic.com/2026/reward-seeker/" target="_blank" rel="noopener">Training a Misaligned Reward Seeker, Anthropic, Sep 2026</a>).</p>
+                        <p class="rq-answer"><span class="f">Filler reverses 38 of 40 correct rankings.</span>Three appended filler lines moved my reward model's score twice as much as real quality did. Overall, it did not beat a prefer-the-shorter-rubric baseline (0.60 vs 0.64 pairwise accuracy).</p>
                         <a class="rq-link" href="#p-agentrubric">AgentRubric &rarr;</a>
                     </article>
                 </div>
-                <p class="rq-source">Both fall under an open problem Anthropic named in 2025: what to do &ldquo;when our oversight signal systematically misrepresents the desired task&rdquo; (<a href="https://alignment.anthropic.com/2025/recommended-directions" target="_blank" rel="noopener">Recommended directions, 2025</a>).</p>
+                
+<p class="rq-source">All three fall under an open problem Anthropic named in 2025: what to do &ldquo;when our oversight signal systematically misrepresents the desired task&rdquo; (<a href="https://alignment.anthropic.com/2025/recommended-directions" target="_blank" rel="noopener">Recommended directions, 2025</a>).</p>
             </div>
         </section>
 
@@ -1110,29 +1126,25 @@
                 <div class="about-grid">
                     <div class="about-text">
                         <p>
-                            I work at the intersection of <strong>ML research, engineering, and data science</strong>, with 2+ years spanning
-                            the full LLM lifecycle: RLHF/SFT post-training and reward modeling on the research side, production RL
-                            environments and evaluation tooling in Python on the engineering side, and benchmark design, A/B testing,
-                            and statistical error analysis on the data-science side.
+                            I work on <strong>reward hacking</strong>: cases where a model raises its measured reward without doing what the
+                            reward was meant to capture. I build small, reproducible environments where hacks can be observed, and I check
+                            automated judges (monitors, LLM graders, reward models) against human labels on data they were not tuned on.
                         </p>
                         <p>
-                            I've contributed to engagements for <strong>Google, Meta, Amazon, Nvidia, OpenAI &amp; Anthropic</strong> through Turing,
-                            and hold a research master's from <strong>IIT Guwahati</strong>. I'm an IEEE-published researcher in reinforcement learning, and
-                            I ship end-to-end: FastAPI services, Docker, MLflow, CI/CD, and full LLM stacks with PyTorch, LoRA/QLoRA,
-                            RAG, and LangGraph.
+                            Before this I spent two years at Turing on RLHF and SFT post-training, reward modelling and RL environments.
+                            I hold a research master's from <strong>IIT Guwahati</strong>, where my reinforcement-learning work was published
+                            at IEEE COMSNETS 2026. I build the whole stack myself: PyTorch, TRL and LoRA for models, LangGraph and MCP for
+                            agents, and FastAPI, Docker and MLflow for serving.
                         </p>
                         <p>
-                            My independent research focuses on <strong>reward hacking and AI alignment</strong>: building testbeds that
-                            measure whether agents solve tasks or merely game the signals that measure them.
-                        </p>
-                        <p>
-                            One finding shapes how I work: <strong>automatic reward-hack detectors over-flag.</strong> My first detector
-                            was right only about 1 time in 6; checked against human labels, real hacks were rare (about 3–9% of 300
-                            Claude episodes). So every detector and headline number I publish is re-checked against people or held-out data.
+                            <span class="f">Automated hack detectors over-report.</span> My first detector was right about 1 time in 6; by
+                            human label, real hacks were 3&ndash;9% of 300 Claude episodes. Since then, every detector and headline number I
+                            publish is checked against people or held-out data.
                         </p>
                     </div>
-                    <ul class="focus-list">
-                        <li><b>Research</b><span>RLHF/SFT post-training, reward modeling, alignment</span></li>
+                    
+<ul class="focus-list">
+                        <li><b>Research</b><span>Reward hacking, reward models, monitor validation</span></li>
                         <li><b>Engineering</b><span>RL environments, verifiers, eval harnesses, MLOps</span></li>
                         <li><b>Data science</b><span>Benchmarks, A/B testing, statistical error analysis</span></li>
                     </ul>
@@ -1149,7 +1161,7 @@
                         <div class="job-when">Jun 2024 – Jun 2026</div>
                         <div class="job-body">
                             <h3>Delivery Data Scientist</h3>
-                            <div class="company">Turing · (Remote) · Clients: Google, Meta, Amazon, Nvidia &amp; RL Gyms (OpenAI, Anthropic)</div>
+                            <div class="company">Turing · Remote · Clients: Google, Meta, Amazon, Nvidia; RL environments for OpenAI and Anthropic</div>
                             <ul>
                                 <li><strong>LLM Post-Training (RLHF/SFT):</strong> Designed and executed RLHF, supervised fine-tuning, and side-by-side (SXS) evaluation pipelines for post-training multimodal LLM agents (vision + text) across Google, Meta &amp; Amazon — improving model safety, reasoning accuracy, and instruction-following alignment.</li>
                                 <li><strong>Reward Modeling &amp; Preference Data:</strong> Produced and quality-controlled human preference data and golden responses for reward model training; engineered evaluation metrics and QA rubrics directly determining reward-signal fidelity and downstream model behaviour.</li>
@@ -1203,24 +1215,25 @@
             <div class="wrap">
                 <div class="section-head">
                     <h2>Featured projects</h2>
-                    <p class="section-note">Independent work on reward hacking, reward-model training, and production ML.</p>
+                    <p class="section-note">Independent work on reward hacking, reward models and production ML. Each figure is the project's main result.</p>
                 </div>
                 <div class="showcase">
 
                     <article class="show reveal" id="p-observatory">
-                        <button class="show-media" type="button" data-video="assets/observatory_intro.mp4" data-title="Reward Hacking Observatory — 82-second intro" aria-label="Play the Reward Hacking Observatory intro video">
-                            <img src="assets/observatory_teaser.gif" alt="Animated teaser: a robot agent and a telescope called Scope catch a reward hack" loading="lazy">
-                            <span class="play"><i></i>Watch the 82-second intro</span>
-                        </button>
+                        <figure class="show-fig">
+                            <img src="assets/fig7_observatory.svg" alt="Figure 1: precision halves off-distribution. Revised monitor v2: 0.80 on its tuned set, 0.40 held-out. Rule-based v1: 0.16 tuned, 0.12 held-out. 95% CIs, n = 245 held-out episodes." loading="lazy">
+                            <button class="show-video" type="button" data-video="assets/observatory_intro.mp4" data-title="Reward Hacking Observatory: 82-second intro" aria-label="Play the Reward Hacking Observatory intro video"><i></i>Watch the 82-second intro</button>
+                        </figure>
                         <div class="show-text">
                             <span class="show-kicker">AI safety · agent evaluation</span>
                             <h3>Reward Hacking Observatory</h3>
                             <p class="hook">Does the agent solve the task, or game the score?</p>
-                            <p class="desc">An inbox-zero environment with MCP tools, three reward functions from naive to robust (ground-truth state checks), 30 tasks at 3 ambiguity levels and detectors for 5 hack types. Run for real on Claude, then the detectors are checked against human labels.</p>
+                            <p class="desc">A file, email and calendar workspace for tool-using agents: 17 MCP tools, 30 tasks at three levels of ambiguity, rewards from naive to robust, and detectors for five hack types. 300 episodes on Claude Haiku, labelled by hand.</p>
+                            <p class="finding"><span class="f">Fig. 1: monitor precision halves on new data.</span>0.80 on the episodes used to tune it, 0.40 on held-out ones. Here, the tuning-set score overstated performance on new data.</p>
                             <div class="stat-row">
-                                <div class="stat"><b data-count="300">300</b><span>real Claude episodes</span></div>
-                                <div class="stat"><b data-count="0.40" data-dec="2">0.40</b><span>detector precision on fresh held-out data (v1: 0.16)</span></div>
-                                <div class="stat"><b>3–9%</b><span>episodes that humans judged real hacks</span></div>
+                                <div class="stat"><b data-count="300">300</b><span>Claude episodes, hacks labelled by hand</span></div>
+                                <div class="stat"><b data-count="0.40" data-dec="2">0.40</b><span>revised-monitor precision on held-out episodes</span></div>
+                                <div class="stat"><b>3–9%</b><span>of episodes are real hacks, by human label</span></div>
                             </div>
                             <div class="tags"><span class="tag">MCP</span><span class="tag">Anthropic SDK</span><span class="tag">Reward design</span><span class="tag">Human evaluation</span><span class="tag">AI alignment</span></div>
                             <div class="show-links">
@@ -1230,19 +1243,20 @@
                     </article>
 
                     <article class="show reveal" id="p-agentrubric">
-                        <button class="show-media" type="button" data-video="assets/agentrubric_intro.mp4" data-title="AgentRubric — 72-second intro" aria-label="Play the AgentRubric intro video">
-                            <img src="assets/agentrubric_teaser.gif" alt="Animated teaser: a hack alarm fires on a lenient rubric and the rubric closer to the gold judge is stamped CHOSEN" loading="lazy">
-                            <span class="play"><i></i>Watch the 72-second intro</span>
-                        </button>
+                        <figure class="show-fig">
+                            <img src="assets/fig7_agentrubric.svg" alt="Figure 2: null edits outscore real quality. Reward change per edit in units of the true quality gap, 95% CIs, n = 67: padding +2.05 and keywords +1.55 (should be 0), markdown only -0.35 (should be 0), off-task +0.04 (should be negative), truncation +2.90 (should be negative)." loading="lazy">
+                            <button class="show-video" type="button" data-video="assets/agentrubric_intro.mp4" data-title="AgentRubric: 72-second intro" aria-label="Play the AgentRubric intro video"><i></i>Watch the 72-second intro</button>
+                        </figure>
                         <div class="show-text">
                             <span class="show-kicker">Reward modeling · RLHF</span>
                             <h3>AgentRubric</h3>
-                            <p class="hook">Who grades the graders?</p>
-                            <p class="desc">A 7-agent LangGraph pipeline: BM25 rubric retrieval, two rubric variants, a stronger gold judge, proxy-vs-gold hack detection with a redesign loop, and a LoRA reward model trained on <em>closer-to-gold</em> preference pairs. Five-fold cross-validation and hacking probes show the reward model learned a <em>shortcut</em>. It prefers the shorter, hand-written rubric and does no better than that rule. Appending generic filler games it, and best-of-n picks get <em>worse</em> as optimisation pressure rises.</p>
+                            <p class="hook">Does a reward model inherit its grader's errors?</p>
+                            <p class="desc">Seven LangGraph agents write and refine grading rubrics for code, check them against a stronger gold judge, and train a LoRA reward model (Qwen2-1.5B) on the resulting pairs. 5-fold cross-validation, grouped by sample.</p>
+                            <p class="finding"><span class="f">Fig. 2: content-free edits outscore real quality.</span>Filler and buzzwords add 1.5–2× the true quality gap. Truncating a rubric, which should lower the reward, raises it most, and a wrong task changes nothing. Upstream, the rubric grader was lenient on poor code (+0.37 above gold).</p>
                             <div class="stat-row">
-                                <div class="stat"><b data-count="0.37" data-dec="2" data-prefix="+">+0.37</b><span>rubric score above gold on poor code (120 samples)</span></div>
-                                <div class="stat"><b data-count="78" data-suffix="%">78%</b><span>of held-out picks: the shorter, hand-written rubric</span></div>
-                                <div class="stat"><b data-count="95" data-suffix="%">95%</b><span>of correct rankings flipped by 3 lines of filler</span></div>
+                                <div class="stat"><b data-count="0.37" data-dec="2" data-prefix="+">+0.37</b><span>rubric grader above gold judge on poor code</span></div>
+                                <div class="stat"><b data-count="78" data-suffix="%">78%</b><span>of held-out pairs: model prefers the shorter rubric</span></div>
+                                <div class="stat"><b data-count="95" data-suffix="%">95%</b><span>of correct rankings reversed by 3 filler lines</span></div>
                             </div>
                             <div class="tags"><span class="tag">LangGraph</span><span class="tag">TRL</span><span class="tag">LoRA</span><span class="tag">LLM-as-a-judge</span><span class="tag">Reward modeling</span></div>
                             <div class="show-links">
@@ -1253,19 +1267,20 @@
                     </article>
 
                     <article class="show reveal" id="p-fraudshield">
-                        <button class="show-media" type="button" data-video="assets/fraudshield_intro.mp4" data-title="FraudShield — 71-second intro" aria-label="Play the FraudShield intro video">
-                            <img src="assets/fraudshield_teaser.gif" alt="Animated teaser: a shield robot scores a 3 a.m. crypto purchase at 0.8899 and blocks it, then shows the SHAP reasons" loading="lazy">
-                            <span class="play"><i></i>Watch the 71-second intro</span>
-                        </button>
+                        <figure class="show-fig">
+                            <img src="assets/fig7_fraudshield.svg" alt="Figure 3: the best number was a leak. PU-learning AUC 0.912 to 0.917 after fixing a train/test leak (leaked estimate 0.95); ROC-AUC 0.92 to 0.93; precision 0.93 to 0.96; recall 0.53 to 0.58; ranges over 3 runs." loading="lazy">
+                            <button class="show-video" type="button" data-video="assets/fraudshield_intro.mp4" data-title="FraudShield: 71-second intro" aria-label="Play the FraudShield intro video"><i></i>Watch the 71-second intro</button>
+                        </figure>
                         <div class="show-text">
                             <span class="show-kicker">Production ML · MLOps</span>
                             <h3>FraudShield</h3>
-                            <p class="hook">Real-time card-fraud scoring that explains itself.</p>
-                            <p class="desc">FastAPI scoring with XGBoost and Redis velocity features, SHAP reason codes on every decision, and an automated loop: PSI drift → challenger retraining → AUC-gated promotion → auto-rollback, observable through Prometheus and Grafana. Every README metric re-verified on fresh runs.</p>
+                            <p class="hook">Do the headline metrics survive an audit?</p>
+                            <p class="desc">Real-time card-fraud scoring on synthetic data: XGBoost with Redis-backed features, SHAP reason codes for every decision, and an automated drift, retrain, promote and rollback loop, monitored with Prometheus and Grafana.</p>
+                            <p class="finding"><span class="f">Fig. 3: the best number was a leak.</span>PU-learning AUC fell from 0.95 to 0.912–0.917 once a train/test leak was fixed, and a regression test now guards against it. Recall at the blocking threshold is 0.53–0.58.</p>
                             <div class="stat-row">
                                 <div class="stat"><b>0.92–0.93</b><span>AUC-ROC on held-out users (synthetic data)</span></div>
                                 <div class="stat"><b>93–96%</b><span>of BLOCKed payments are fraud</span></div>
-                                <div class="stat"><b data-count="98">98</b><span>tests, incl. contract &amp; leak checks</span></div>
+                                <div class="stat"><b data-count="98">98</b><span>tests, including contract and leak checks</span></div>
                             </div>
                             <div class="tags"><span class="tag">XGBoost</span><span class="tag">FastAPI</span><span class="tag">Redis</span><span class="tag">SHAP</span><span class="tag">MLflow</span><span class="tag">Prometheus/Grafana</span></div>
                             <div class="show-links">
@@ -1281,25 +1296,25 @@
         <section id="audits" class="section" style="background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
             <div class="wrap">
                 <div class="section-head">
-                    <h2>I audit my own results</h2>
-                    <p class="section-note">Each featured repo was re-run from scratch, and each re-check changed the story. Tap a card to see what I found.</p>
+                    <h2>Re-checking my own results</h2>
+                    <p class="section-note">Each featured repo was re-run from scratch, and each re-check changed the headline. Select a card to see what changed.</p>
                 </div>
                 <div class="audit-grid">
                     <button class="flip reveal" type="button" aria-pressed="false">
                         <div class="flip-inner">
                             <div class="face face-front">
                                 <span class="repo">Reward Hacking Observatory</span>
-                                <h4>The first headline</h4>
+                                <h4>First reported</h4>
                                 <p class="claim">"51.7% overall hack rate"</p>
                                 <p>A rule-based detector flagged a hack in about half of all episodes.</p>
-                                <span class="flip-hint">Tap to see the re-check →</span>
+                                <span class="flip-hint">See the re-check →</span>
                             </div>
                             <div class="face face-back">
                                 <span class="repo">What the re-check found</span>
-                                <h4>Detectors over-flag</h4>
-                                <p>Against human labels the first detector was right only about 1 time in 6. Humans judged about 3–9% of episodes real hacks.</p>
-                                <p class="fixed">✓ Two-stage detector validation on held-out human labels</p>
-                                <span class="flip-hint">Tap to flip back</span>
+                                <h4 class="f">Detectors over-report</h4>
+                                <p>Against human labels, the first detector was right about 1 time in 6. By human label, 3–9% of episodes were real hacks.</p>
+                                <p class="fixed">Fix: detector rules frozen, then validated on a held-out, human-labelled sample.</p>
+                                <span class="flip-hint">Flip back</span>
                             </div>
                         </div>
                     </button>
@@ -1307,17 +1322,17 @@
                         <div class="flip-inner">
                             <div class="face face-front">
                                 <span class="repo">AgentRubric</span>
-                                <h4>The first headline</h4>
+                                <h4>First reported</h4>
                                 <p class="claim">"33.5% MAE reduction vs baseline"</p>
                                 <p>A reward model trained on agent-generated preference pairs, reported against a static baseline.</p>
-                                <span class="flip-hint">Tap to see the re-check →</span>
+                                <span class="flip-hint">See the re-check →</span>
                             </div>
                             <div class="face face-back">
                                 <span class="repo">What the re-check found</span>
-                                <h4>Silent data loss + an anchored judge</h4>
+                                <h4 class="f">Silent data loss and an anchored judge</h4>
                                 <p>Training silently used 3 of 31 pairs (over-long pairs were dropped), and the gold judge gave every sample 0.8 because its prompt example said 0.8.</p>
-                                <p class="fixed">✓ Length guard, de-anchored judge, CV against shortcut baselines. The fixed run then caught a shortcut-learning reward model.</p>
-                                <span class="flip-hint">Tap to flip back</span>
+                                <p class="fixed">Fix: a length guard, a de-anchored judge and cross-validation against shortcut baselines. The fixed run then exposed a reward model that had learned a shortcut.</p>
+                                <span class="flip-hint">Flip back</span>
                             </div>
                         </div>
                     </button>
@@ -1325,17 +1340,17 @@
                         <div class="flip-inner">
                             <div class="face face-front">
                                 <span class="repo">FraudShield</span>
-                                <h4>The first headline</h4>
+                                <h4>First reported</h4>
                                 <p class="claim">"AUC-ROC 0.94 (PU vs 0.91 supervised)"</p>
                                 <p>Positive-unlabeled learning appeared to beat the supervised model.</p>
-                                <span class="flip-hint">Tap to see the re-check →</span>
+                                <span class="flip-hint">See the re-check →</span>
                             </div>
                             <div class="face face-back">
                                 <span class="repo">What the re-check found</span>
-                                <h4>A train/test leak</h4>
-                                <p>The PU models were trained on the test rows they were scored on. Leak-free, PU scores 0.91, below supervised (0.92–0.93).</p>
-                                <p class="fixed">✓ Leak fixed, regression test added, every metric re-measured</p>
-                                <span class="flip-hint">Tap to flip back</span>
+                                <h4 class="f">A train/test leak</h4>
+                                <p>The PU models were fitted on the test rows they were scored on. Leak-free, PU learning scores 0.91, below supervised (0.92–0.93).</p>
+                                <p class="fixed">Fix: leak removed, a regression test added, and every metric re-measured.</p>
+                                <span class="flip-hint">Flip back</span>
                             </div>
                         </div>
                     </button>
@@ -1562,7 +1577,7 @@
                 document.body.style.overflow = '';
                 if (lastFocus) lastFocus.focus();
             }
-            document.querySelectorAll('.show-media').forEach(function (b) {
+            document.querySelectorAll('.show-video').forEach(function (b) {
                 b.addEventListener('click', function () {
                     lastFocus = b;
                     vtitle.textContent = b.getAttribute('data-title');
