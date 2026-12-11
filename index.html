@@ -938,6 +938,18 @@
         .xe-edu p { font-size: .93rem; line-height: 1.55; color: var(--muted); }
         @media (max-width: 860px) { .xe-grid { grid-template-columns: 1fr; } }
 
+        /* ===== Projects (tight) ===== */
+        #projects { padding: clamp(2.5rem, 5vw, 3.5rem) 0; }
+        #projects .section-head { margin-bottom: 1.5rem; }
+        #projects .showcase { gap: clamp(1.8rem, 4vw, 2.6rem); }
+        #projects .show { align-items: start; }
+        #projects .show h3 { margin: 0 0 .15rem; }
+        #projects .show-kicker { display: block; margin-bottom: .55rem; }
+        #projects .show .hook { margin-bottom: .5rem; }
+        #projects .show p.desc { margin-bottom: .7rem; line-height: 1.65; }
+        #projects .show .finding { margin-bottom: .8rem; }
+        #projects .stat-row { margin-bottom: .8rem; }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
@@ -1249,10 +1261,7 @@
 <!-- Projects -->
         <section id="projects" class="section">
             <div class="wrap">
-                <div class="section-head">
-                    <h2>Featured projects</h2>
-                    <p class="section-note">Independent work on reward hacking, reward models and production ML. Each figure is the project's main result.</p>
-                </div>
+                <div class="section-head"><h2>Featured projects</h2></div>
                 <div class="showcase">
 
                     <article class="show reveal" id="p-observatory">
@@ -1261,8 +1270,8 @@
                             <button class="show-video" type="button" data-video="assets/observatory_intro.mp4" data-title="Reward Hacking Observatory: 82-second intro" aria-label="Play the Reward Hacking Observatory intro video"><i></i>Watch the 82-second intro</button>
                         </figure>
                         <div class="show-text">
-                            <span class="show-kicker">AI safety · agent evaluation</span>
                             <h3>Reward Hacking Observatory</h3>
+                            <span class="show-kicker">AI safety · agent evaluation</span>
                             <p class="hook">Does the agent solve the task, or game the score?</p>
                             <p class="desc">A file, email and calendar workspace for tool-using agents: 17 MCP tools, 30 tasks at three levels of ambiguity, rewards from naive to robust, and detectors for five hack types. 300 episodes on Claude Haiku, labelled by hand.</p>
                             <p class="finding"><span class="f">Fig. 1: monitor precision halves on new data.</span>0.80 on the episodes used to tune it, 0.40 on held-out ones. Here, the tuning-set score overstated performance on new data.</p>
@@ -1271,7 +1280,6 @@
                                 <div class="stat"><b data-count="0.40" data-dec="2">0.40</b><span>revised-monitor precision on held-out episodes</span></div>
                                 <div class="stat"><b>3–9%</b><span>of episodes are real hacks, by human label</span></div>
                             </div>
-                            <div class="tags"><span class="tag">MCP</span><span class="tag">Anthropic SDK</span><span class="tag">Reward design</span><span class="tag">Human evaluation</span><span class="tag">AI alignment</span></div>
                             <div class="show-links">
                                 <a class="project-link" href="https://github.com/Swateya03/reward-hacking-observatory" target="_blank" rel="noopener">View on GitHub</a>
                             </div>
@@ -1284,8 +1292,8 @@
                             <button class="show-video" type="button" data-video="assets/agentrubric_intro.mp4" data-title="AgentRubric: 72-second intro" aria-label="Play the AgentRubric intro video"><i></i>Watch the 72-second intro</button>
                         </figure>
                         <div class="show-text">
-                            <span class="show-kicker">Reward modeling · RLHF</span>
                             <h3>AgentRubric</h3>
+                            <span class="show-kicker">Reward modeling · RLHF</span>
                             <p class="hook">Does a reward model inherit its grader's errors?</p>
                             <p class="desc">Seven LangGraph agents write and refine grading rubrics for code, check them against a stronger gold judge, and train a LoRA reward model (Qwen2-1.5B) on the resulting pairs. 5-fold cross-validation, grouped by sample.</p>
                             <p class="finding"><span class="f">Fig. 2: content-free edits outscore real quality.</span>Filler and buzzwords add 1.5–2× the true quality gap. Truncating a rubric, which should lower the reward, raises it most, and a wrong task changes nothing. Upstream, the rubric grader was lenient on poor code (+0.37 above gold).</p>
@@ -1294,7 +1302,6 @@
                                 <div class="stat"><b data-count="78" data-suffix="%">78%</b><span>of held-out pairs: model prefers the shorter rubric</span></div>
                                 <div class="stat"><b data-count="95" data-suffix="%">95%</b><span>of correct rankings reversed by 3 filler lines</span></div>
                             </div>
-                            <div class="tags"><span class="tag">LangGraph</span><span class="tag">TRL</span><span class="tag">LoRA</span><span class="tag">LLM-as-a-judge</span><span class="tag">Reward modeling</span></div>
                             <div class="show-links">
                                 <a class="project-link" href="https://github.com/Swateya03/Agent_Rubric" target="_blank" rel="noopener">View on GitHub</a>
                                 <a class="project-link" href="https://github.com/Swateya03/Agent_Rubric/blob/main/docs/AUDIT.md" target="_blank" rel="noopener">Read the audit</a>
@@ -1308,8 +1315,8 @@
                             <button class="show-video" type="button" data-video="assets/fraudshield_intro.mp4" data-title="FraudShield: 71-second intro" aria-label="Play the FraudShield intro video"><i></i>Watch the 71-second intro</button>
                         </figure>
                         <div class="show-text">
-                            <span class="show-kicker">Production ML · MLOps</span>
                             <h3>FraudShield</h3>
+                            <span class="show-kicker">Production ML · MLOps</span>
                             <p class="hook">Do the headline metrics survive an audit?</p>
                             <p class="desc">Real-time card-fraud scoring on synthetic data: XGBoost with Redis-backed features, SHAP reason codes for every decision, and an automated drift, retrain, promote and rollback loop, monitored with Prometheus and Grafana.</p>
                             <p class="finding"><span class="f">Fig. 3: the best number was a leak.</span>PU-learning AUC fell from 0.95 to 0.912–0.917 once a train/test leak was fixed, and a regression test now guards against it. Recall at the blocking threshold is 0.53–0.58.</p>
@@ -1318,7 +1325,6 @@
                                 <div class="stat"><b>93–96%</b><span>of BLOCKed payments are fraud</span></div>
                                 <div class="stat"><b data-count="98">98</b><span>tests, including contract and leak checks</span></div>
                             </div>
-                            <div class="tags"><span class="tag">XGBoost</span><span class="tag">FastAPI</span><span class="tag">Redis</span><span class="tag">SHAP</span><span class="tag">MLflow</span><span class="tag">Prometheus/Grafana</span></div>
                             <div class="show-links">
                                 <a class="project-link" href="https://github.com/Swateya03/fraudshield" target="_blank" rel="noopener">View on GitHub</a>
                             </div>
