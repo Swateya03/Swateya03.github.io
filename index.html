@@ -1064,10 +1064,13 @@
         .now-strip .now-pill { flex: none; }
         .now-strip .wrap > span:last-child { flex: 1; min-width: 0; }
         /* page ends in one dark block: skills band, contact, footer */
-        #contact { background: linear-gradient(135deg, #060A18 0%, #0C1430 55%, #191243 100%); border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0; }
+        #skills { background: radial-gradient(700px 300px at 90% 0%, rgba(45,212,191,0.10), transparent 60%), #0B1226; }
+        #contact { background: radial-gradient(600px 300px at 10% 100%, rgba(91,72,214,0.10), transparent 60%), #0B1226; border-top: 0; padding: clamp(2rem, 4vw, 3rem) 0; }
+        #contact .wrap { display: grid; place-items: center; }
+        #contact .contact { width: 100%; }
         #skills { padding-bottom: clamp(2rem, 4vw, 3rem); }
         #contact .contact { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.10); }
-        footer { background: #0A1020; color: rgba(255,255,255,0.5); }
+        footer { background: #0B1226; border-top: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); }
 
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
