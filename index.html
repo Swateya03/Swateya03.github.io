@@ -888,6 +888,22 @@
         .rq .rq-answer .f { display: block; font-size: 1.12rem; margin-bottom: 0.2rem; }
         .about-text .f { font-size: 1.08em; }
 
+        /* ===== About (cards) ===== */
+        .about2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+        .ab-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.6rem 1.6rem 1.4rem; display: flex; flex-direction: column; gap: .8rem; }
+        .ab-tag, .ab-k { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+        .ab-quote { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(1.35rem, 2.3vw, 1.7rem); line-height: 1.3; color: var(--ink); border-left: 3px solid var(--amber); padding-left: .9rem; }
+        .ab-note { margin-top: auto; font-size: .92rem; color: var(--muted); line-height: 1.6; }
+        .ab-body { font-size: 1rem; line-height: 1.7; }
+        .ab-body strong { color: var(--ink); }
+        .ab-finding { margin-top: auto; font-size: .95rem; line-height: 1.6; padding-top: .8rem; border-top: 1px solid var(--line); }
+        .ab-finding .f { font-size: 1.12rem; }
+        .ab-skills { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+        .ab-skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.2rem 1.4rem; }
+        .ab-skill ul { list-style: none; margin-top: .55rem; display: grid; gap: .3rem; }
+        .ab-skill li { font-family: var(--serif); font-size: 1.08rem; color: var(--ink); }
+        @media (max-width: 760px) { .about2, .ab-skills { grid-template-columns: 1fr; } }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
@@ -1116,29 +1132,22 @@
         <section id="about" class="section">
             <div class="wrap">
                 <div class="section-head"><h2>About me</h2></div>
-                <div class="about-grid">
-                    <div class="about-text">
-                        <p>
-                            At Turing I built RL environments and read agent trajectories on software-engineering tasks. One pattern kept
-                            recurring: agents gamed their rewards even with verifiers watching each step, and often <strong>reported a task
-                            as done when they had done only part of it</strong>.
-                        </p>
-                        <p>
-                            That became my research. I build small environments where <strong>reward hacking</strong> can be observed, and I
-                            test the judges meant to catch it (monitors, LLM graders, reward models) against human labels on data they were
-                            not tuned on.
-                        </p>
-                        <p>
-                            <span class="f">Automated hack detectors over-report.</span> My first was right 1 time in 6; by human label, real
-                            hacks were 3&ndash;9% of 300 Claude episodes. Every number I publish is now checked against people or held-out data.
-                        </p>
+                <div class="about2">
+                    <article class="ab-card reveal">
+                        <span class="ab-tag">The observation</span>
+                        <p class="ab-quote">Agents reported tasks as done when they had done only part of it.</p>
+                        <p class="ab-note">Reading agent trajectories in RL environments at Turing, with verifiers on every step.</p>
+                    </article>
+                    <article class="ab-card reveal">
+                        <span class="ab-tag">The research</span>
+                        <p class="ab-body">I build environments where <strong>reward hacking</strong> can be observed, and test the judges meant to catch it (monitors, LLM graders, reward models) against human labels on held-out data.</p>
+                        <p class="ab-finding"><span class="f">Detectors over-report.</span> My first was right 1 time in 6; real hacks were 3&ndash;9% of 300 episodes.</p>
+                    </article>
+                    <div class="ab-skills">
+                        <div class="ab-skill reveal"><span class="ab-k">Research</span><ul><li>Reward hacking</li><li>Monitor validation</li><li>Reward-model robustness</li></ul></div>
+                        <div class="ab-skill reveal"><span class="ab-k">Engineering</span><ul><li>RL environments</li><li>Verifiers and graders</li><li>Evaluation harnesses</li></ul></div>
+                        <div class="ab-skill reveal"><span class="ab-k">Red-teaming</span><ul><li>Adversarial prompts</li><li>Exploit probes</li><li>Held-out audits</li></ul></div>
                     </div>
-                    
-<ul class="focus-list">
-                        <li><b>Research</b><span>Reward hacking, monitor validation, reward-model robustness</span></li>
-                        <li><b>Engineering</b><span>RL environments, verifiers, evaluation harnesses</span></li>
-                        <li><b>Red-teaming</b><span>Adversarial prompts, exploit probes, held-out audits</span></li>
-                    </ul>
                 </div>
             </div>
         </section>
