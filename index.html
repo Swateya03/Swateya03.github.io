@@ -927,6 +927,8 @@
         .xe-when { color: var(--muted); font-size: .85rem; font-weight: 500; }
         .xe-item h3, .xe-edu h3 { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; color: var(--ink); line-height: 1.25; margin: .2rem 0 .25rem; }
         .xe-org { color: var(--iris); font-weight: 500; font-size: .93rem; margin-bottom: .6rem; }
+        .xe-item .xe-org:has(+ .xe-sub) { margin-bottom: .1rem; }
+        .xe-sub { font-family: var(--serif); font-style: italic; font-size: .98rem; color: var(--muted); margin-bottom: .6rem; }
         .xe-item ul { list-style: none; display: grid; gap: .4rem; }
         .xe-item li { position: relative; padding-left: 1.1rem; line-height: 1.55; font-size: .96rem; }
         .xe-item li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
@@ -1195,7 +1197,8 @@
                         <article class="xe-item">
                             <div class="xe-when">Jun 2024 – Jun 2026</div>
                             <h3>Delivery Data Scientist</h3>
-                            <div class="xe-org">Turing · Remote · Clients: Google, Meta, Amazon, Nvidia; RL environments for OpenAI and Anthropic</div>
+                            <div class="xe-org">Turing · India (remote)</div>
+                            <div class="xe-sub">Clients: Google, Meta, Amazon, Nvidia; RL environments for OpenAI and Anthropic</div>
                             <ul>
                                 <li><strong>Post-training:</strong> RLHF, SFT and side-by-side evaluation of multimodal LLM agents.</li>
                                 <li><strong>Reward data:</strong> preference data, golden responses and QA rubrics for reward-model training.</li>
@@ -1207,7 +1210,8 @@
                         <article class="xe-item">
                             <div class="xe-when">Aug 2023 – Jun 2024</div>
                             <h3>Graduate Researcher</h3>
-                            <div class="xe-org">IIT Guwahati · Master's thesis: UAV deployment via reinforcement learning</div>
+                            <div class="xe-org">IIT Guwahati · India (Guwahati)</div>
+                            <div class="xe-sub">Master's thesis: UAV deployment via reinforcement learning</div>
                             <ul>
                                 <li><strong>Method:</strong> Q-learning with Boltzmann exploration for 3D UAV base-station placement under demand, interference and battery constraints.</li>
                                 <li><strong>Reward design:</strong> a reward combining SINR coverage, user demand and backhaul proximity.</li>
@@ -1217,7 +1221,7 @@
                         <article class="xe-item">
                             <div class="xe-when">Jan 2021 – Jul 2021</div>
                             <h3>Research Intern, Deep Learning for Power Systems</h3>
-                            <div class="xe-org">IIT BHU · Varanasi</div>
+                            <div class="xe-org">IIT BHU · India (Varanasi)</div>
                             <ul>
                                 <li>Deep-learning fault detection and classification on a simulated IEEE 9-bus power system (MATLAB/Simulink).</li>
                             </ul>
