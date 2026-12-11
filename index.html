@@ -898,6 +898,10 @@
         .ab-body strong { color: var(--ink); }
         .ab-finding { margin-top: auto; font-size: .95rem; line-height: 1.6; padding-top: .8rem; border-top: 1px solid var(--line); }
         .ab-finding .f { font-size: 1.12rem; }
+        .ab-next { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 1.2rem; padding: 1.1rem 1.6rem; }
+        .ab-next .ab-tag { white-space: nowrap; }
+        .ab-line { font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.45; color: var(--ink); }
+        @media (max-width: 760px) { .ab-next { flex-direction: column; gap: .5rem; } }
         .ab-skills { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
         .ab-skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.2rem 1.4rem; }
         .ab-skill ul { list-style: none; margin-top: .55rem; display: grid; gap: .3rem; }
@@ -1150,6 +1154,10 @@
                         <span class="ab-tag">The research</span>
                         <p class="ab-body">I build environments where <strong>reward hacking</strong> can be observed, and test the judges meant to catch it (monitors, LLM graders, reward models) against human labels on held-out data.</p>
                         <p class="ab-finding"><span class="f">Detectors over-report.</span> My first was right 1 time in 6; real hacks were 3&ndash;9% of 300 episodes.</p>
+                    </article>
+                    <article class="ab-card ab-next reveal">
+                        <span class="ab-tag">Where I'm heading</span>
+                        <p class="ab-line">From how models behave to what happens inside them: for AI safety, and for model welfare and consciousness, which I have only begun to study.</p>
                     </article>
                     <div class="ab-skills">
                         <div class="ab-skill reveal"><span class="ab-k">Research</span><ul><li>Reward hacking</li><li>Monitor validation</li><li>Reward-model robustness</li></ul></div>
