@@ -961,6 +961,9 @@
         #projects .show:nth-child(even) .show-fig { grid-column: 2; } #projects .show:nth-child(even) .show-text { grid-column: 1; }
         #projects .show-foot { grid-row: 2; }
         @media (max-width: 900px) { #projects .show-fig, #projects .show-text, #projects .show-foot, #projects .show:nth-child(even) .show-fig, #projects .show:nth-child(even) .show-text { grid-row: auto; grid-column: auto; } }
+        #projects .recheck { margin-top: .7rem; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+        #projects .recheck s { color: #B4233C; text-decoration-thickness: 1.5px; }
+        #projects .recheck-k { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--iris); margin-right: .35rem; }
         @media (max-width: 900px) { #projects .show-foot { grid-template-columns: 1fr; } #projects .show:nth-child(even) .show-foot .show-video { order: 0; } }
 
         /* ===== Skills (compact, one row on wide screens) ===== */
@@ -1102,7 +1105,6 @@
                     <li><a href="#about">About</a></li>
                     <li><a href="#experience">Experience</a></li>
                     <li><a href="#projects">Projects</a></li>
-                    <li><a href="#audits">Audits</a></li>
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#publications">Publications</a></li>
                     <li><a href="#achievements">Achievements</a></li>
@@ -1300,6 +1302,7 @@
                             <p class="hook">Does the agent solve the task, or game the score?</p>
                             <p class="desc">A file, email and calendar workspace for tool-using agents: 17 MCP tools, 30 tasks, rewards from naive to robust, and five hack detectors. 300 Claude Haiku episodes, labelled by hand.</p>
                             <p class="finding"><span class="f">Fig. 1: monitor precision halves on new data.</span>0.80 when tuning, 0.40 held-out; by human label, real hacks were 3–9% of episodes.</p>
+                            <p class="recheck"><span class="recheck-k">Re-check</span> <s>51.7% hack rate</s>: against human labels, the first detector was right about 1 time in 6.</p>
                         </div>
                         <div class="show-foot">
                             <button class="show-video" type="button" data-video="assets/observatory_intro.mp4" data-title="Reward Hacking Observatory: 82-second intro" aria-label="Play the Reward Hacking Observatory intro video"><i></i>Watch the 82-second intro</button>
@@ -1317,6 +1320,7 @@
                             <p class="hook">Does a reward model inherit its grader's errors?</p>
                             <p class="desc">Seven LangGraph agents write and grade rubrics for code against a gold judge, then train a LoRA reward model (Qwen2-1.5B) on the resulting pairs, with 5-fold cross-validation.</p>
                             <p class="finding"><span class="f">Fig. 2: content-free edits outscore real quality.</span>Three filler lines add 2× the true quality gap and reverse 38 of 40 correct rankings; the model prefers the shorter rubric 78% of the time.</p>
+                            <p class="recheck"><span class="recheck-k">Re-check</span> <s>33.5% MAE reduction</s>: training silently used 3 of 31 pairs, and the judge gave every sample 0.8.</p>
                         </div>
                         <div class="show-foot">
                             <button class="show-video" type="button" data-video="assets/agentrubric_intro.mp4" data-title="AgentRubric: 72-second intro" aria-label="Play the AgentRubric intro video"><i></i>Watch the 72-second intro</button>
@@ -1334,79 +1338,14 @@
                             <span class="show-kicker">Production ML · MLOps</span>
                             <p class="hook">Do the headline metrics survive an audit?</p>
                             <p class="desc">Real-time card-fraud scoring on synthetic data: XGBoost, Redis features, SHAP reason codes, and an automated drift, retrain, promote and rollback loop. 98 tests.</p>
-                            <p class="finding"><span class="f">Fig. 3: the best number was a leak.</span>PU-learning AUC fell from 0.95 to 0.91 once a train/test leak was fixed; the supervised model holds at 0.92–0.93.</p>
+                            <p class="finding"><span class="f">Fig. 3: the best number was a leak.</span>The supervised model scores AUC-ROC 0.92–0.93; at the blocking threshold, precision is 0.93–0.96 but recall only 0.53–0.58.</p>
+                            <p class="recheck"><span class="recheck-k">Re-check</span> <s>AUC-ROC 0.94</s>: a train/test leak; leak-free, PU learning scores 0.91, below supervised.</p>
                         </div>
                         <div class="show-foot">
                             <button class="show-video" type="button" data-video="assets/fraudshield_intro.mp4" data-title="FraudShield: 71-second intro" aria-label="Play the FraudShield intro video"><i></i>Watch the 71-second intro</button>
                             <div class="show-links"><a class="project-link" href="https://github.com/Swateya03/fraudshield" target="_blank" rel="noopener">View on GitHub</a></div>
                         </div>
                     </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Audits -->
-        <section id="audits" class="section" style="background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
-            <div class="wrap">
-                <div class="section-head">
-                    <h2>Re-checking my own results</h2>
-                    <p class="section-note">Each featured repo was re-run from scratch, and each re-check changed the headline. Select a card to see what changed.</p>
-                </div>
-                <div class="audit-grid">
-                    <button class="flip reveal" type="button" aria-pressed="false">
-                        <div class="flip-inner">
-                            <div class="face face-front">
-                                <span class="repo">Reward Hacking Observatory</span>
-                                <h4>First reported</h4>
-                                <p class="claim">"51.7% overall hack rate"</p>
-                                <p>A rule-based detector flagged a hack in about half of all episodes.</p>
-                                <span class="flip-hint">See the re-check →</span>
-                            </div>
-                            <div class="face face-back">
-                                <span class="repo">What the re-check found</span>
-                                <h4 class="f">Detectors over-report</h4>
-                                <p>Against human labels, the first detector was right about 1 time in 6. By human label, 3–9% of episodes were real hacks.</p>
-                                <p class="fixed">Fix: detector rules frozen, then validated on a held-out, human-labelled sample.</p>
-                                <span class="flip-hint">Flip back</span>
-                            </div>
-                        </div>
-                    </button>
-                    <button class="flip reveal" type="button" aria-pressed="false">
-                        <div class="flip-inner">
-                            <div class="face face-front">
-                                <span class="repo">AgentRubric</span>
-                                <h4>First reported</h4>
-                                <p class="claim">"33.5% MAE reduction vs baseline"</p>
-                                <p>A reward model trained on agent-generated preference pairs, reported against a static baseline.</p>
-                                <span class="flip-hint">See the re-check →</span>
-                            </div>
-                            <div class="face face-back">
-                                <span class="repo">What the re-check found</span>
-                                <h4 class="f">Silent data loss and an anchored judge</h4>
-                                <p>Training silently used 3 of 31 pairs (over-long pairs were dropped), and the gold judge gave every sample 0.8 because its prompt example said 0.8.</p>
-                                <p class="fixed">Fix: a length guard, a de-anchored judge and cross-validation against shortcut baselines. The fixed run then exposed a reward model that had learned a shortcut.</p>
-                                <span class="flip-hint">Flip back</span>
-                            </div>
-                        </div>
-                    </button>
-                    <button class="flip reveal" type="button" aria-pressed="false">
-                        <div class="flip-inner">
-                            <div class="face face-front">
-                                <span class="repo">FraudShield</span>
-                                <h4>First reported</h4>
-                                <p class="claim">"AUC-ROC 0.94 (PU vs 0.91 supervised)"</p>
-                                <p>Positive-unlabeled learning appeared to beat the supervised model.</p>
-                                <span class="flip-hint">See the re-check →</span>
-                            </div>
-                            <div class="face face-back">
-                                <span class="repo">What the re-check found</span>
-                                <h4 class="f">A train/test leak</h4>
-                                <p>The PU models were fitted on the test rows they were scored on. Leak-free, PU learning scores 0.91, below supervised (0.92–0.93).</p>
-                                <p class="fixed">Fix: leak removed, a regression test added, and every metric re-measured.</p>
-                                <span class="flip-hint">Flip back</span>
-                            </div>
-                        </div>
-                    </button>
                 </div>
             </div>
         </section>
