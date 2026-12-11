@@ -963,6 +963,19 @@
         @media (max-width: 900px) { #projects .show-fig, #projects .show-text, #projects .show-foot, #projects .show:nth-child(even) .show-fig, #projects .show:nth-child(even) .show-text { grid-row: auto; grid-column: auto; } }
         @media (max-width: 900px) { #projects .show-foot { grid-template-columns: 1fr; } #projects .show:nth-child(even) .show-foot .show-video { order: 0; } }
 
+        /* ===== Skills (compact, one row on wide screens) ===== */
+        #skills { padding: clamp(2.5rem, 5vw, 3.5rem) 0; }
+        #skills .section-head { margin-bottom: 1.4rem; }
+        #skills .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+        @media (min-width: 720px) { #skills .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (min-width: 1180px) { #skills .skills-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+        #skills .skill-group { padding: 1rem 1rem .9rem; }
+        #skills .skill-group h3 { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); margin-bottom: .6rem; line-height: 1.3; }
+        #skills .skill-group h3::before { display: none; }
+        @media (min-width: 1180px) { #skills .skill-group h3 { min-height: 2.1rem; } }
+        #skills .skill-pills { flex-direction: column; gap: .28rem; }
+        #skills .skill-pill { background: none; border: 0; padding: 0; border-radius: 0; font-size: .86rem; line-height: 1.35; color: var(--text); }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
@@ -1422,7 +1435,7 @@
                         </div>
                     </div>
                     <div class="skill-group">
-                        <h3>Reinforcement Learning</h3>
+                        <h3>Reinforcement learning</h3>
                         <div class="skill-pills">
                             <span class="skill-pill">Q-Learning</span>
                             <span class="skill-pill">Reward Function Design</span>
@@ -1433,7 +1446,7 @@
                         </div>
                     </div>
                     <div class="skill-group">
-                        <h3>Machine Learning &amp; Data Science</h3>
+                        <h3>ML &amp; Data Science</h3>
                         <div class="skill-pills">
                             <span class="skill-pill">XGBoost</span>
                             <span class="skill-pill">Regression / Classification</span>
@@ -1447,7 +1460,7 @@
                         </div>
                     </div>
                     <div class="skill-group">
-                        <h3>Deep Learning &amp; NLP</h3>
+                        <h3>Deep learning &amp; NLP</h3>
                         <div class="skill-pills">
                             <span class="skill-pill">PyTorch</span>
                             <span class="skill-pill">TensorFlow / Keras</span>
@@ -1458,7 +1471,7 @@
                         </div>
                     </div>
                     <div class="skill-group">
-                        <h3>MLOps &amp; Production</h3>
+                        <h3>MLOps &amp; production</h3>
                         <div class="skill-pills">
                             <span class="skill-pill">Docker</span>
                             <span class="skill-pill">GitHub Actions CI/CD</span>
@@ -1468,14 +1481,14 @@
                             <span class="skill-pill">OpenTelemetry</span>
                             <span class="skill-pill">FastAPI / REST</span>
                             <span class="skill-pill">Redis</span>
-                            <span class="skill-pill">Champion/Challenger + Auto-Rollback</span>
+                            <span class="skill-pill">Auto-rollback</span>
                         </div>
                     </div>
                     <div class="skill-group">
-                        <h3>Languages &amp; Cloud</h3>
+                        <h3>Languages &amp; cloud</h3>
                         <div class="skill-pills">
                             <span class="skill-pill">Python (advanced)</span>
-                            <span class="skill-pill">SQL (MySQL, PostgreSQL)</span>
+                            <span class="skill-pill">SQL (MySQL, Postgres)</span>
                             <span class="skill-pill">C / C++</span>
                             <span class="skill-pill">Bash / Linux</span>
                             <span class="skill-pill">AWS (S3, EC2, SageMaker)</span>
