@@ -1050,6 +1050,11 @@
         #skills .sk-v i { color: rgba(255,255,255,0.22); }
         #skills + .section { border-top: 0; }
 
+        /* Skills rows: wrap between skills, no separator dots */
+        .sk-v { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: .15rem; }
+        .sk-v i { display: none; }
+        @media (max-width: 700px) { .sk-row { grid-template-columns: minmax(0, 1fr); } }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
