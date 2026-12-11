@@ -1028,22 +1028,27 @@
         .ach-list li > span:last-child { font-size: .9rem; color: var(--muted); }
         @media (max-width: 860px) { .pa-grid { grid-template-columns: 1fr; } }
 
-        /* ===== Card tints (one family with the dark panel) ===== */
-        :root { --t-navy: #E9EDF7; --t-navy-b: #D3DAEB; --t-teal: #E2F3EF; --t-teal-b: #C3E4DC; --t-amber: #FAF0DE; --t-amber-b: #EED9B2; }
-        #questions .rq { background: var(--t-teal); border-color: var(--t-teal-b); }
-        #questions .rq .rq-ctx, #questions .rq .rq-ctx a { color: #4A5468; }
-        .about2 .ab-card:not(.ab-next):first-child { background: var(--t-amber); border-color: var(--t-amber-b); }
-        .about2 .ab-card:not(.ab-next):nth-child(2) { background: var(--t-navy); border-color: var(--t-navy-b); }
-        .about2 .ab-card:nth-child(2) .ab-finding { border-top-color: var(--t-navy-b); }
-        .ab-skill { background: var(--t-navy); border-color: var(--t-navy-b); }
-        .xe-edu { background: var(--t-navy); border-color: var(--t-navy-b); }
-        .pa-col .pub { background: var(--t-navy); border-color: var(--t-navy-b); }
-        .ach-list { background: var(--t-amber); border-color: var(--t-amber-b); }
-        .ach-list li { border-bottom-color: var(--t-amber-b); }
-        #skills .skills-table { background: var(--t-navy); border-color: var(--t-navy-b); }
-        .sk-row { border-bottom-color: var(--t-navy-b); }
-        .sk-v i { color: #AEB6CC; }
-        .ab-note, .xe-edu p, .ach-list li > span:last-child, .sk-v { color: #4A5468; }
+        /* ===== Card accents: white cards, coloured top stripe, soft lift ===== */
+        :root { --c-navy: #1E2A52; --c-shadow: 0 1px 2px rgba(10,16,32,.04), 0 10px 26px rgba(10,16,32,.07); }
+        #questions .rq, .about2 .ab-card:not(.ab-next), .ab-skill, .xe-edu, .pa-col .pub, .ach-list {
+            background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--c-navy); box-shadow: var(--c-shadow);
+        }
+        #questions .rq { border-top-color: var(--teal); }
+        .about2 .ab-card:not(.ab-next):first-child, .ach-list { border-top-color: var(--amber); }
+        #questions .rq .rq-ctx, #questions .rq .rq-ctx a, .ab-note, .xe-edu p, .ach-list li > span:last-child { color: #4A5468; }
+
+        /* Skills as a dark band, echoing the hero and contact card */
+        #skills { background: radial-gradient(700px 300px at 90% 0%, rgba(45,212,191,0.10), transparent 60%), linear-gradient(135deg, #060A18 0%, #0C1430 55%, #191243 100%); border-top: 0; }
+        #skills .section-head h2 { color: #fff; }
+        #skills .skills-table { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.10); }
+        #skills .sk-row { border-bottom-color: rgba(255,255,255,0.08); }
+        #skills .sk-k { color: #2DD4BF; }
+        #skills .sk-row:first-child .sk-k { color: var(--amber); }
+        #skills .sk-v { color: rgba(255,255,255,0.62); }
+        #skills .sk-v b { color: #fff; }
+        #skills .sk-row:first-child .sk-v b { color: var(--amber); }
+        #skills .sk-v i { color: rgba(255,255,255,0.22); }
+        #skills + .section { border-top: 0; }
 
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
