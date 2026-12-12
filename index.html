@@ -1665,7 +1665,7 @@
                         <p>Open to AI-alignment research and ML/AI engineering roles, and always happy to talk about reward hacking, scalable oversight, RLHF and agentic-AI evaluation.</p>
                     </div>
                     <div class="contact-links">
-                        <a href="mailto:swatsumi326@gmail.com" class="contact-link">Email <small>swatsumi326@gmail.com</small></a>
+                        <a href="#contact" class="contact-link" id="mail-link" data-u="623imustaws" data-d="moc.liamg">Email <small>Send a message &rarr;</small></a>
                         <a href="https://github.com/Swateya03" class="contact-link" target="_blank" rel="noopener">GitHub <small>@Swateya03</small></a>
                         <a href="https://www.linkedin.com/in/swateya-gupta-99b625144/" class="contact-link" target="_blank" rel="noopener">LinkedIn <small>Swateya Gupta</small></a>
                     </div>
@@ -1858,6 +1858,14 @@
     if(!dir) return;
     var to=decide(dir); if(to!==null){e.preventDefault();glide(to);}
   });
+})();
+</script>
+<script>
+/* email is assembled only on click, so it never appears in the page source */
+(function(){var a=document.getElementById('mail-link');if(!a)return;
+  function addr(){var r=function(x){return x.split('').reverse().join('')};return r(a.dataset.u)+'@'+r(a.dataset.d);}
+  a.addEventListener('click',function(e){e.preventDefault();window.location.href='mailto:'+addr();});
+  a.setAttribute('aria-label','Email Swateya');
 })();
 </script>
 </body>
