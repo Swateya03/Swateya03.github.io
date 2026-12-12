@@ -1174,6 +1174,26 @@
         .xe-item .xe-when { display: block; margin: -1.2rem -1.4rem .55rem; padding: .7rem 1.4rem; color: #08372F; font-weight: 700; font-size: .84rem; letter-spacing: .04em;
             background: linear-gradient(90deg, rgba(45,212,191,0.20), rgba(45,212,191,0) 85%); border-bottom: 1px solid rgba(8,92,80,0.10); }
 
+        /* Publication and achievements inside the education column */
+        #education .pub { padding: 1.2rem 1.3rem; gap: 1rem; grid-template-columns: 72px minmax(0,1fr); }
+        #education .pub .pub-venue { width: 72px; height: 72px; font-size: .62rem; }
+        #education .pub .pub-venue b { font-size: .7rem; }
+        #education .pub h3 { font-size: 1.02rem; line-height: 1.35; }
+        #education .pub p { font-size: .88rem; }
+        #education .pub .link-row { flex-wrap: wrap; gap: .5rem; }
+        #education #publications { margin-top: .6rem; scroll-margin-top: 90px; }
+        #education .xe-label-amber { margin-top: .6rem; background: linear-gradient(90deg, rgba(232,161,58,0.24), rgba(232,161,58,0) 85%); color: #5A3608; border-color: rgba(168,101,15,0.16); }
+        #education .xe-label:not(.xe-label-amber):not(:first-child) { color: #08372F; background: linear-gradient(90deg, rgba(45,212,191,0.20), rgba(45,212,191,0) 85%); border-color: rgba(8,92,80,0.10); }
+
+        #education .pub h3 { font-weight: 500; }
+        #education .pub .link-row { flex-wrap: nowrap; gap: .4rem; }
+        #education .pub .chip-link { padding: .3rem .7rem; font-size: .8rem; white-space: nowrap; }
+        #education .pub p { margin-bottom: .6rem; line-height: 1.5; }
+        #education .pub .authors { margin-bottom: .35rem; }
+        #education .ach-list li { padding: .65rem 0; }
+
+        #experience .xe-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
@@ -1483,6 +1503,25 @@
                             <h3>B.Tech., Electrical Engineering</h3>
                             <div class="xe-org">Banasthali Vidyapith</div>
                         </article>
+                        <span class="xe-label" id="publications">Publication</span>
+                        <article class="pub">
+                            <div class="pub-venue"><b>IEEE COMSNETS</b><span>2026</span></div>
+                            <div>
+                                <h3>BUFD-Q: Boltzmann-Guided Q-Learning for Optimized 3D UAV Deployment in Flood-Affected Wireless Networks</h3>
+                                <div class="authors">Swateya Gupta, et al.</div>
+                                <p>Q-learning with Boltzmann exploration for adaptive 3D UAV base-station placement, restoring 5G coverage after floods.</p>
+                                <div class="link-row">
+                                    <a class="chip-link" href="https://ieeexplore.ieee.org/document/11418078" target="_blank" rel="noopener">Read on IEEE Xplore</a>
+                                    <a class="chip-link" href="https://github.com/Swateya03/BUFD-Q" target="_blank" rel="noopener">Code on GitHub</a>
+                                </div>
+                            </div>
+                        </article>
+                        <span class="xe-label xe-label-amber">Achievements &amp; leadership</span>
+                        <ul class="ach-list">
+                            <li><span class="xe-when">2022</span><b>GATE (EEE), top 5% all-India</b><span>National graduate engineering examination.</span></li>
+                            <li><span class="xe-when">2023 – 2024</span><b>Hostel General Secretary, IIT Guwahati</b><span>Elected by 500+ residents; led 6 secretaries and 50+ events.</span></li>
+                            <li><span class="xe-when">2024</span><b>Inter-hostel sports medals, IIT Guwahati</b><span>Bronze in badminton, silver in football.</span></li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -1554,37 +1593,6 @@
         </section>
 
         <!-- Publications -->
-        <section id="publications" class="section">
-            <div class="wrap">
-                <div class="section-head"><h2>Publications &amp; achievements</h2></div>
-                <div class="pa-grid">
-                    <div class="pa-col">
-                        <span class="xe-label">Publication</span>
-                        <article class="pub">
-                            <div class="pub-venue"><b>IEEE COMSNETS</b><span>2026</span></div>
-                            <div>
-                                <h3>BUFD-Q: Boltzmann-Guided Q-Learning for Optimized 3D UAV Deployment in Flood-Affected Wireless Networks</h3>
-                                <div class="authors">Swateya Gupta, et al.</div>
-                                <p>Q-learning with Boltzmann exploration for adaptive 3D UAV base-station placement, restoring 5G coverage after floods.</p>
-                                <div class="link-row">
-                                    <a class="chip-link" href="https://ieeexplore.ieee.org/document/11418078" target="_blank" rel="noopener">Read on IEEE Xplore</a>
-                                    <a class="chip-link" href="https://github.com/Swateya03/BUFD-Q" target="_blank" rel="noopener">Code on GitHub</a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="pa-col" id="achievements">
-                        <span class="xe-label">Achievements &amp; leadership</span>
-                        <ul class="ach-list">
-                            <li><span class="xe-when">2022</span><b>GATE (EEE), top 5% all-India</b><span>National graduate engineering examination.</span></li>
-                            <li><span class="xe-when">2023 – 2024</span><b>Hostel General Secretary, IIT Guwahati</b><span>Elected by 500+ residents; led 6 secretaries and 50+ events.</span></li>
-                            <li><span class="xe-when">2024</span><b>Inter-hostel sports medals, IIT Guwahati</b><span>Bronze in badminton, silver in football.</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- Skills -->
         <section id="skills" class="section">
             <div class="wrap">
