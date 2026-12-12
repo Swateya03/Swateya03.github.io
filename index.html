@@ -1213,6 +1213,27 @@
         }
         footer { background: transparent; border-top: 1px solid rgba(30,42,82,0.08); color: var(--muted); }
 
+        /* ===== First screen + gentle section snapping ===== */
+        .scroll-cue { display: none; }
+        @media (min-width: 861px) and (min-height: 620px) {
+            /* hero fills exactly the first screen, so the next section no longer peeks in */
+            .now-strip + .hero { min-height: calc(100svh - var(--nav-h) - var(--strip-h, 42px)); display: flex; align-items: center; padding-bottom: 5.5rem; }
+            .now-strip + .hero > .hero-grid { width: 100%; }
+            .scroll-cue {
+                display: flex; flex-direction: column; align-items: center; gap: .45rem;
+                position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%); z-index: 2;
+                color: rgba(255,255,255,.55); text-decoration: none; font-size: .7rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+                transition: color .2s ease;
+            }
+            .scroll-cue:hover { color: #2DD4BF; }
+            .scroll-cue i { width: 22px; height: 34px; border: 1.5px solid currentColor; border-radius: 12px; position: relative; }
+            .scroll-cue i::after { content: ''; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: currentColor; }
+        }
+        @media (min-width: 861px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+            .scroll-cue i::after { animation: cue 1.8s ease-in-out infinite; }
+            @keyframes cue { 0% { opacity: 0; transform: translateY(0) } 30% { opacity: 1 } 80% { opacity: 0; transform: translateY(12px) } 100% { opacity: 0 } }
+        }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
@@ -1396,6 +1417,7 @@
                     </div>
                 </figure>
             </div>
+            <a class="scroll-cue" href="#questions" aria-label="Scroll to the questions I work on"><span>Scroll</span><i aria-hidden="true"></i></a>
         </section>
 
         <!-- Research questions -->
@@ -1784,5 +1806,46 @@
             }
         })();
     </script>
+<script>
+(function(){var st=document.querySelector('.now-strip');if(!st)return;function m(){document.documentElement.style.setProperty('--strip-h',st.offsetHeight+'px')}m();window.addEventListener('resize',m)})();
+</script>
+<script>
+/* first screen -> questions: one scroll glides between them; the rest of the page scrolls normally */
+(function(){
+  var q=document.getElementById('questions');
+  if(!q||!window.matchMedia) return;
+  var ok=function(){return matchMedia('(min-width: 861px) and (min-height: 620px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;};
+  var busy=false;
+  function target(){var nav=document.querySelector('.site-nav');return Math.round(q.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:64));}
+  function glide(to){
+    busy=true;var from=scrollY,d=to-from,t0=performance.now(),dur=820;
+    var root=document.documentElement,prev=root.style.scrollBehavior;root.style.scrollBehavior='auto';
+    (function step(t){var k=Math.min(1,(t-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      window.scrollTo(0,from+d*e);
+      if(k<1) requestAnimationFrame(step); else {root.style.scrollBehavior=prev;setTimeout(function(){busy=false;},350);}
+    })(t0);
+  }
+  function decide(dir){
+    var T=target(),y=scrollY;
+    if(dir>0 && y<T-2) return T;
+    if(dir<0 && y>0 && y<=T+2) return 0;
+    return null;
+  }
+  window.addEventListener('wheel',function(e){
+    if(!ok()||e.ctrlKey) return;
+    if(busy){ if(scrollY<target()+4) e.preventDefault(); return; }
+    if(Math.abs(e.deltaY)<4) return;
+    var to=decide(e.deltaY);
+    if(to!==null){e.preventDefault();glide(to);}
+  },{passive:false});
+  window.addEventListener('keydown',function(e){
+    if(!ok()||busy) return;
+    var tag=(e.target.tagName||'').toLowerCase(); if(tag==='input'||tag==='textarea'||e.target.isContentEditable) return;
+    var dir={'ArrowDown':1,'PageDown':1,' ':e.shiftKey?-1:1,'ArrowUp':-1,'PageUp':-1}[e.key];
+    if(!dir) return;
+    var to=decide(dir); if(to!==null){e.preventDefault();glide(to);}
+  });
+})();
+</script>
 </body>
 </html>
