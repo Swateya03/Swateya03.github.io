@@ -1122,6 +1122,18 @@
 
         #questions .rq .rq-tag, .echo-head .rq-tag { color: #08372F; font-size: .84rem; font-weight: 800; letter-spacing: .09em; }
 
+        /* ===== Card labels as header strips (option D) ===== */
+        #questions .rq, .about2 .ab-card:not(.ab-next), .ab-skill { overflow: hidden; }
+        #questions .rq .rq-tag, .about2 .ab-card:not(.ab-next) .ab-tag, .ab-skill .ab-k {
+            display: block; color: #08372F; font-size: .84rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+            background: linear-gradient(90deg, rgba(45,212,191,0.20), rgba(45,212,191,0) 85%);
+            border-bottom: 1px solid rgba(8,92,80,0.10);
+        }
+        #questions .rq .rq-tag { margin: -1.2rem -1.3rem .35rem; padding: .8rem 1.3rem; }
+        .about2 .ab-card:not(.ab-next) .ab-tag { margin: -1.6rem -1.6rem .3rem; padding: .85rem 1.6rem; }
+        .about2 .ab-card:not(.ab-next):first-child .ab-tag { background: linear-gradient(90deg, rgba(232,161,58,0.22), rgba(232,161,58,0) 85%); border-bottom-color: rgba(168,101,15,0.14); color: #5A3608; }
+        .ab-skill .ab-k { margin: -1.2rem -1.4rem .6rem; padding: .75rem 1.4rem; }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
