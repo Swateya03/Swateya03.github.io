@@ -1192,7 +1192,7 @@
         #education .pub .authors { margin-bottom: .35rem; }
         #education .ach-list li { padding: .65rem 0; }
 
-        #experience .xe-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+        @media (min-width: 861px) { #experience .xe-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
 
         /* bottoms of both columns line up: the shorter column's last card stretches */
         @media (min-width: 861px) {
@@ -1244,6 +1244,29 @@
         @media (min-width: 1420px) { .eyebrow { white-space: nowrap; max-width: none; } }
         @media (max-width: 860px) { .eyebrow { align-items: flex-start; border-radius: 16px; } }
         @media (min-width: 861px) { .nav-links { margin-right: -.7rem; } }
+
+        /* ===== Phone: project name, question, then figure, then the rest ===== */
+        @media (max-width: 900px) {
+            #projects .show { row-gap: 0; }
+            #projects .show .show-text { display: contents; }
+            #projects .show .show-text h3 { order: 1; }
+            #projects .show .show-kicker { order: 2; }
+            #projects .show .hook { order: 3; margin-bottom: 1.1rem; }
+            #projects .show .show-fig, #projects .show:nth-child(even) .show-fig { order: 4; margin-bottom: 1.2rem; }
+            #projects .show .desc { order: 5; }
+            #projects .show .finding { order: 6; }
+            #projects .show .recheck { order: 7; }
+            #projects .show .show-foot { order: 8; margin-top: .6rem; }
+        }
+
+        /* ===== Phone: publication card stacks, badge becomes a pill, links wrap ===== */
+        @media (max-width: 860px) {
+            #education .pub { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+            #education .pub .pub-venue { width: auto; height: auto; flex-direction: row; justify-content: flex-start; gap: .5rem; padding: .45rem .8rem; justify-self: start; }
+            #education .pub .pub-venue b { font-size: .8rem; }
+            #education .pub .pub-venue span { margin-top: 0; font-size: .75rem; }
+            #education .pub .link-row { flex-wrap: wrap; }
+        }
 
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
