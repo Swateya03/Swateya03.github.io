@@ -1217,8 +1217,8 @@
         .scroll-cue { display: none; }
         @media (min-width: 861px) and (min-height: 620px) {
             /* hero fills exactly the first screen, so the next section no longer peeks in */
-            .now-strip + .hero { min-height: calc(100svh - var(--nav-h) - var(--strip-h, 42px)); display: flex; align-items: center; padding-bottom: 5.5rem; }
-            .now-strip + .hero > .hero-grid { width: 100%; }
+            .hero { min-height: 100svh; display: flex; align-items: center; padding-top: calc(var(--nav-h) + 2rem); padding-bottom: 5.5rem; }
+            .hero > .hero-grid { width: 100%; }
             .scroll-cue {
                 display: flex; flex-direction: column; align-items: center; gap: .45rem;
                 position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%); z-index: 2;
@@ -1233,6 +1233,17 @@
             .scroll-cue i::after { animation: cue 1.8s ease-in-out infinite; }
             @keyframes cue { 0% { opacity: 0; transform: translateY(0) } 30% { opacity: 1 } 80% { opacity: 0; transform: translateY(12px) } 100% { opacity: 0 } }
         }
+
+        /* ===== Eyebrow: NEXT above the name ===== */
+        .eyebrow { display: inline-flex; align-items: center; gap: .65rem; margin: 0 0 1.5rem; padding: .32rem .95rem .32rem .38rem;
+            border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+            color: rgba(255,255,255,.8); font-size: .82rem; font-weight: 500; max-width: 100%; }
+        .eyebrow a { color: #fff; font-weight: 600; }
+        .eyebrow .now-pill { flex: none; }
+        .eyebrow > span:last-child { text-wrap-style: balance; }
+        @media (min-width: 1420px) { .eyebrow { white-space: nowrap; max-width: none; } }
+        @media (max-width: 860px) { .eyebrow { align-items: flex-start; border-radius: 16px; } }
+        @media (min-width: 861px) { .nav-links { margin-right: -.7rem; } }
 
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
@@ -1370,17 +1381,12 @@
 
     <main id="top">
         <!-- Now strip -->
-        <div class="now-strip" role="status">
-            <div class="wrap">
-                <span class="now-pill">NEXT</span>
-                <span><a href="https://github.com/Swateya03/Agent_Rubric">AgentRubric</a>: does training against a corrected signal remove the shortcut?</span>
-            </div>
-        </div>
 
         <!-- Hero -->
         <section class="hero">
             <div class="wrap hero-grid">
                 <div class="hero-content">
+                    <p class="eyebrow"><span class="now-pill">NEXT</span><span><a href="https://github.com/Swateya03/Agent_Rubric">AgentRubric</a>: does training against a corrected signal remove the shortcut?</span></p>
                     <h1>Swateya Gupta</h1>
                     <p class="motto">When optimisation outpaces <em>oversight</em>.</p>
                     <p class="tagline">AI Safety Researcher · Reward Hacking · Oversight</p>
@@ -1803,12 +1809,11 @@
                     var el = document.getElementById(id);
                     if (el) io.observe(el);
                 });
+                // the hero and the questions section have no menu link: entering them clears the highlight
+                [document.querySelector('.hero'), document.getElementById('questions')].forEach(function (el) { if (el) io.observe(el); });
             }
         })();
     </script>
-<script>
-(function(){var st=document.querySelector('.now-strip');if(!st)return;function m(){document.documentElement.style.setProperty('--strip-h',st.offsetHeight+'px')}m();window.addEventListener('resize',m)})();
-</script>
 <script>
 /* first screen -> questions: one scroll glides between them; the rest of the page scrolls normally */
 (function(){
