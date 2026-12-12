@@ -1327,12 +1327,12 @@
                     </article>
                 </div>
                 <div class="echo reveal">
-                    <div class="echo-head"><span class="rq-tag">Seen first at small scale</span><p>Anthropic's <a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener">December 2026 Alignment Risk Update</a> (10 Dec) reports four monitoring problems my projects had measured 9–15 days earlier.</p></div>
+                    <div class="echo-head"><span class="rq-tag">In line with Anthropic's Dec 2026 update</span><p>Anthropic's <a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener">December 2026 Alignment Risk Update</a> discusses several monitoring challenges. Some of my much smaller experiments point the same way.</p></div>
                     <div class="echo-rows">
-                        <div class="echo-row"><p><span class="q">Monitor evaluations overstate monitors.</span> <small>§6.1.1.2</small></p><p><span class="f">0.80 when tuned, 0.40 held-out.</span> <small>Observatory · 28 Nov</small></p></div>
-                        <div class="echo-row"><p><span class="q">False alarms bury real attempts.</span> <small>§6.1.2.5</small></p><p><span class="f">Only 1 in 6 alerts was a real hack; real hacks were 3–9% of episodes.</span> <small>Observatory · 28 Nov</small></p></div>
-                        <div class="echo-row"><p><span class="q">Monitor recall is unmeasured.</span> <small>§6.1.2.5</small></p><p><span class="f">Up to 126 misses not ruled out; protocol proposed to measure recall.</span> <small>Observatory · 28 Nov</small></p></div>
-                        <div class="echo-row"><p><span class="q">Graders under-report problems.</span> <small>§5.2.1</small></p><p><span class="f">A related pattern: an LLM grader +0.37 lenient on poor code.</span> <small>AgentRubric · 1 Dec</small></p></div>
+                        <div class="echo-row"><p><span class="q">Tuned monitors may score too well.</span> <small>§6.1.1.2</small></p><p><span class="f">Small example: 0.80 tuned, 0.40 held-out.</span> <small>Observatory</small></p></div>
+                        <div class="echo-row"><p><span class="q">False positives can hide rare cases.</span> <small>§6.1.2.5</small></p><p><span class="f">Small example: 1 in 6 alerts was real, with hacks in 3–9% of episodes.</span> <small>Observatory</small></p></div>
+                        <div class="echo-row"><p><span class="q">Monitor misses are hard to measure.</span> <small>§6.1.2.5</small></p><p><span class="f">Small example: up to 126 misses not ruled out; a way to estimate recall is sketched.</span> <small>Observatory</small></p></div>
+                        <div class="echo-row"><p><span class="q">Graders can let issues slide.</span> <small>§5.2.1</small></p><p><span class="f">Related: an LLM grader +0.37 lenient on poor code (leniency measured, not its cause).</span> <small>AgentRubric</small></p></div>
                     </div>
                 </div>
             </div>
