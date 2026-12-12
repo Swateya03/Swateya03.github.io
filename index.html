@@ -1194,6 +1194,15 @@
 
         #experience .xe-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 
+        /* bottoms of both columns line up: the shorter column's last card stretches */
+        @media (min-width: 861px) {
+            #experience .xe-grid { align-items: stretch; }
+            #experience .xe-col { display: flex; flex-direction: column; gap: 1.1rem; }
+            #education > :last-child { flex: 1 1 auto; }
+            #experience .xe-col:not(#education) > .xe-item { flex: 1 1 auto; }
+            #education .ach-list { display: flex; flex-direction: column; justify-content: space-evenly; }
+        }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
@@ -1453,7 +1462,7 @@
         <!-- Experience & education -->
         <section id="experience" class="section">
             <div class="wrap">
-                <div class="section-head"><h2>Experience &amp; education</h2></div>
+                <div class="section-head"><h2>Background</h2></div>
                 <div class="xe-grid">
                     <div class="xe-col">
                         <span class="xe-label">Experience</span>
