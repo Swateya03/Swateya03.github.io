@@ -1166,6 +1166,14 @@
         .echo-row .f { color: #F5B544; font-family: var(--sans); font-style: normal; }
         .echo-row small { color: rgba(255,255,255,0.45) !important; }
 
+        /* Experience entries as cards with a teal date strip (mirrors education) */
+        .xe-item { padding: 1.2rem 1.4rem 1.1rem; border-left: 0; border: 1px solid rgba(30,42,82,0.08); border-top: 2px solid rgba(18,160,140,0.7);
+            border-radius: var(--radius-lg); background: rgba(255,255,255,0.58); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+            box-shadow: 0 8px 24px rgba(10,16,32,0.045); overflow: hidden; }
+        .xe-item::before { display: none; }
+        .xe-item .xe-when { display: block; margin: -1.2rem -1.4rem .55rem; padding: .7rem 1.4rem; color: #08372F; font-weight: 700; font-size: .84rem; letter-spacing: .04em;
+            background: linear-gradient(90deg, rgba(45,212,191,0.20), rgba(45,212,191,0) 85%); border-bottom: 1px solid rgba(8,92,80,0.10); }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
