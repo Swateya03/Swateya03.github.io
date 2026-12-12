@@ -23,7 +23,7 @@
             --paper: #F6F6FA;
             --card: #FFFFFF;
             --line: #E3E3EE;
-            --text: #2B2D48;
+            --text: #3D4059;
             --muted: #5E6180;
             --iris: #0E8C7A;
             --iris-soft: #E2F3F0;
@@ -49,7 +49,12 @@
             font-size: 1rem;
             line-height: 1.65;
             color: var(--text);
-            background: var(--paper);
+            background:
+                radial-gradient(900px 600px at 0% 18%, rgba(45, 212, 191, 0.07), transparent 60%),
+                radial-gradient(800px 600px at 100% 48%, rgba(232, 161, 58, 0.06), transparent 60%),
+                radial-gradient(900px 700px at 10% 82%, rgba(30, 42, 82, 0.06), transparent 60%),
+                var(--paper);
+            background-attachment: fixed;
             overflow-x: clip;
             overflow-wrap: break-word;
         }
@@ -77,9 +82,9 @@
             inset: 0 0 auto 0;
             height: var(--nav-h);
             z-index: 1000;
-            background: rgba(10, 16, 32, 0.88);
-            backdrop-filter: saturate(140%) blur(12px);
-            -webkit-backdrop-filter: saturate(140%) blur(12px);
+            background: rgba(10, 16, 32, 0.82);
+            backdrop-filter: saturate(150%) blur(18px);
+            -webkit-backdrop-filter: saturate(150%) blur(18px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
@@ -401,11 +406,11 @@
 
         .section h2 {
             font-family: var(--serif);
-            font-weight: 600;
+            font-weight: 500;
             font-size: clamp(1.9rem, 4.2vw, 2.7rem);
             line-height: 1.1;
             letter-spacing: -0.02em;
-            color: var(--ink);
+            color: rgba(26, 27, 58, 0.9);
         }
 
         .section-note {
@@ -1071,6 +1076,25 @@
         #skills { padding-bottom: clamp(2rem, 4vw, 3rem); }
         #contact .contact { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.10); }
         footer { background: #0B1226; border-top: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); }
+
+        /* ===== Glass: translucent cards, lighter weights ===== */
+        #questions .rq, .about2 .ab-card:not(.ab-next), .ab-skill, .xe-edu, .pa-col .pub, .ach-list {
+            background: rgba(255, 255, 255, 0.58);
+            -webkit-backdrop-filter: blur(14px) saturate(140%);
+            backdrop-filter: blur(14px) saturate(140%);
+            border: 1px solid rgba(30, 42, 82, 0.08);
+            border-top: 2px solid rgba(30, 42, 82, 0.55);
+            box-shadow: 0 1px 1px rgba(10, 16, 32, 0.02), 0 8px 24px rgba(10, 16, 32, 0.045);
+        }
+        #questions .rq { border-top-color: rgba(18, 160, 140, 0.7); }
+        .about2 .ab-card:not(.ab-next):first-child, .ach-list { border-top-color: rgba(232, 161, 58, 0.75); }
+        .ach-list li { border-bottom-color: rgba(30, 42, 82, 0.08); }
+        .about2 .ab-card:nth-child(2) .ab-finding { border-top-color: rgba(30, 42, 82, 0.08); }
+        .show h3, .xe-item h3, .xe-edu h3, .pa-col .pub h3, .ach-list b { font-weight: 500; }
+        .ab-quote, .ab-skill li { color: rgba(26, 27, 58, 0.88); }
+        .xe-item li strong, .ab-body strong { font-weight: 600; color: rgba(26, 27, 58, 0.9); }
+        .show-fig img { box-shadow: 0 14px 34px rgba(10, 16, 32, 0.14); }
+        #skills .skills-table, #contact .contact { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
