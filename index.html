@@ -1110,6 +1110,8 @@
         .echo-row small { color: #6B7288; font-size: .78rem; white-space: nowrap; }
         @media (max-width: 860px) { .echo, .echo-row { grid-template-columns: 1fr; gap: .4rem; } }
 
+        #questions .section-head h2 + .epigraph { flex-basis: 100%; order: 3; margin-top: -.2rem; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: #4A5468; border-left: 2px solid var(--amber); padding-left: .75rem; }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
@@ -1301,6 +1303,7 @@
             <div class="wrap">
                 <div class="section-head">
                     <h2>The questions I work on</h2>
+                    <p class="epigraph">A well-posed question is already halfway to its answer.</p>
                     <p class="section-note">Each starts from a question left open in a recent Anthropic post. Small samples, partial answers.</p>
                 </div>
                 <div class="rq-grid">
