@@ -1811,6 +1811,14 @@
                 });
                 // the hero and the questions section have no menu link: entering them clears the highlight
                 [document.querySelector('.hero'), document.getElementById('questions')].forEach(function (el) { if (el) io.observe(el); });
+                // the last section is short: at the very bottom of the page, highlight Contact
+                var lastLink = links[links.length - 1];
+                window.addEventListener('scroll', function () {
+                    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+                        links.forEach(function (a) { a.classList.remove('active'); });
+                        lastLink.classList.add('active');
+                    }
+                }, { passive: true });
             }
         })();
     </script>
