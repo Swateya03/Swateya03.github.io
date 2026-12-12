@@ -1174,6 +1174,17 @@
         .xe-item .xe-when { display: block; margin: -1.2rem -1.4rem .55rem; padding: .7rem 1.4rem; color: #08372F; font-weight: 700; font-size: .84rem; letter-spacing: .04em;
             background: linear-gradient(90deg, rgba(45,212,191,0.20), rgba(45,212,191,0) 85%); border-bottom: 1px solid rgba(8,92,80,0.10); }
 
+        /* Experience cards as dark panels */
+        .xe-item { background: radial-gradient(480px 200px at 95% 0%, rgba(45,212,191,0.12), transparent 60%), linear-gradient(135deg, #060A18 0%, #0C1430 55%, #191243 100%) !important;
+            border: 0 !important; box-shadow: 0 14px 34px rgba(10,16,32,0.18) !important; }
+        .xe-item .xe-when { color: #2DD4BF; background: linear-gradient(90deg, rgba(45,212,191,0.16), rgba(45,212,191,0) 85%); border-bottom-color: rgba(255,255,255,0.08); }
+        .xe-item h3 { color: #fff !important; }
+        .xe-item .xe-org { color: #2DD4BF; }
+        .xe-item .xe-sub { color: rgba(255,255,255,0.58); }
+        .xe-item li { color: rgba(255,255,255,0.78); }
+        .xe-item li strong { color: #fff !important; }
+        .xe-item li::before { background: #F5B544; }
+
         /* ===== Video modal ===== */
         .vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgba(10,10,30,.82); padding: 1rem; }
         .vmodal.open { display: grid; }
