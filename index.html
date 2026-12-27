@@ -1448,7 +1448,7 @@
                         <span class="rq-tag">Monitoring</span>
                         <h3 class="q">How noisy are hack-monitor verdicts?</h3>
                         <p class="rq-ctx">Monitors make errors, so training against them is risky. <a href="https://alignment.anthropic.com/2026/graft/" target="_blank" rel="noopener">GRAFT, Oct 2026</a></p>
-                        <p class="rq-answer"><span class="f">Precision halved on held-out data.</span>0.80 when tuning, 0.40 held-out (n = 245); the intervals overlap.</p>
+                        <p class="rq-answer"><span class="f">On fresh data, 6 of 15 flags were right.</span>It was 4 of 5 on the design set; the samples are too small to establish the size of the drop.</p>
                         <a class="rq-link" href="#p-observatory">Reward Hacking Observatory &rarr;</a>
                     </article>
                     <article class="rq reveal">
@@ -1482,7 +1482,7 @@
                     <article class="ab-card reveal">
                         <span class="ab-tag">The research</span>
                         <p class="ab-body">I build environments where <strong>reward hacking</strong> can be observed, and test the judges meant to catch it (monitors, LLM graders, reward models) against human labels on held-out data.</p>
-                        <p class="ab-finding"><span class="f">Detectors over-report.</span> My first detector was right 1 time in 6; real hacks were 3&ndash;9% of 300 episodes.</p>
+                        <p class="ab-finding"><span class="f">Detectors over-report.</span> My first detector was right 1 time in 6; an estimated 3&ndash;9% of episodes contain a real hack.</p>
                     </article>
                     <div class="ab-skills">
                         <div class="ab-skill reveal"><span class="ab-k">Research</span><ul><li>Reward hacking</li><li>Monitor validation</li><li>Reward-model robustness</li></ul></div>
@@ -1579,14 +1579,14 @@
 
                     <article class="show reveal" id="p-observatory">
                         <figure class="show-fig">
-                            <img src="assets/fig7_observatory.svg" alt="Figure 1: precision halves off-distribution. Revised monitor v2: 0.80 on its tuned set, 0.40 held-out. Rule-based v1: 0.16 tuned, 0.12 held-out. 95% CIs, n = 245 held-out episodes." loading="lazy">
+                            <img src="assets/fig1_observatory.svg" alt="Figure 1: hack-monitor precision against human labels, with 95% CIs. Revised monitor v2: 0.80 (4 of 5 flags) on its design set of 50 episodes, 0.40 (6 of 15) on 30 fresh episodes. First monitor v1: 0.16 (4 of 25) and 0.12. Fresh values are weighted to the 245-episode pool." loading="lazy">
                         </figure>
                         <div class="show-text">
                             <h3>Reward Hacking Observatory</h3>
                             <span class="show-kicker">AI safety · agent evaluation</span>
                             <p class="hook">Does the agent solve the task, or game the score?</p>
-                            <p class="desc">A file, email and calendar workspace for tool-using agents: 17 MCP tools, 30 tasks, rewards from naive to robust, and five hack detectors. 300 Claude Haiku episodes, labelled by hand.</p>
-                            <p class="finding"><span class="f">Fig. 1: monitor precision halves on new data.</span>0.80 when tuning, 0.40 held-out; by human label, real hacks were 3–9% of episodes.</p>
+                            <p class="desc">A file, email and calendar workspace for tool-using agents: 17 MCP tools, 30 tasks, rewards from naive to robust, and five hack detectors. 300 Claude Haiku episodes, 80 of them labelled by hand.</p>
+                            <p class="finding"><span class="f">Fig. 1: on fresh data, 6 of 15 flags were right.</span>It was 4 of 5 on the design set; the samples are too small to establish the size of the drop. Estimated from the labelled episodes, 3–9% contain a real hack.</p>
                             <p class="recheck"><span class="recheck-k">Re-check</span> <s>51.7% hack rate</s>: against human labels, the first detector was right about 1 time in 6.</p>
                         </div>
                         <div class="show-foot">
