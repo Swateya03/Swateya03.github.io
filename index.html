@@ -1615,15 +1615,15 @@
 
                     <article class="show reveal" id="p-fraudshield">
                         <figure class="show-fig">
-                            <img src="assets/fig8_fraudshield.svg" alt="Figure 3: the best number was a leak. PU-learning AUC 0.912 to 0.916 after fixing a train/test leak (leaked estimate 0.95); ROC-AUC 0.92 to 0.93; precision 0.93 to 0.96; recall 0.53 to 0.58; ranges over 3 runs." loading="lazy">
+                            <img src="assets/fig3_fraudshield.svg" alt="Figure 3: the best number was a leak. Median and range over 10 generated synthetic datasets, on the same held-out test users: PU-learning AUC 0.916 (0.898 to 0.930) after fixing a train/test leak, against a leaked result of 0.953; supervised AUC 0.925 (0.906 to 0.933), with PU lower on all 10 datasets; precision at the BLOCK threshold 0.94 (0.92 to 0.96)." loading="lazy">
                         </figure>
                         <div class="show-text">
                             <h3>FraudShield</h3>
                             <span class="show-kicker">Production ML · MLOps</span>
                             <p class="hook">Do the headline metrics survive an audit?</p>
-                            <p class="desc">Real-time card-fraud scoring on synthetic data: XGBoost, Redis features, SHAP reason codes, and an automated drift, retrain, promote and rollback loop. 98 tests.</p>
-                            <p class="finding"><span class="f">Fig. 3: the best number was a leak.</span>The supervised model scores AUC-ROC 0.92–0.93; at the blocking threshold, precision is 0.93–0.96 but recall only 0.53–0.58.</p>
-                            <p class="recheck"><span class="recheck-k">Re-check</span> <s>AUC-ROC 0.94</s>: a train/test leak; leak-free, PU learning scores 0.91, below supervised.</p>
+                            <p class="desc">Real-time card-fraud scoring on synthetic data: XGBoost, Redis features, SHAP reason codes, and an automated drift, retrain, promote and rollback loop. 175 tests.</p>
+                            <p class="finding"><span class="f">Fig. 3: the best number was a leak.</span>Over 10 generated synthetic datasets, the supervised model scores a median AUC-ROC of 0.923 (0.910–0.933); at the blocking threshold, precision is 0.94 (0.92–0.96) but recall only 0.54 (0.45–0.63).</p>
+                            <p class="recheck"><span class="recheck-k">Re-check</span> <s>AUC-ROC 0.94</s>: a train/test leak; leak-free, PU learning scores a median 0.916 (0.898–0.930 over 10 generated synthetic datasets), below supervised on all 10.</p>
                         </div>
                         <div class="show-foot">
                             <button class="show-video" type="button" data-video="assets/fraudshield_intro.mp4" data-title="FraudShield: 71-second intro" aria-label="Play the FraudShield intro video"><i></i>Watch the 71-second intro</button>
